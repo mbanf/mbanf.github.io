@@ -10,7 +10,7 @@ title: "Short name — what it is"          # plain, no hype
 subtitle: "One line under the title"
 start: 2024
 end: null                                  # null = ongoing
-era: perelyn                               # siegen | carnegie | fabforce | generegulation | perelyn
+era: perelyn                               # perelyn | genomics | fabforce | siegen
 topics: [geometric-dl]                     # ids below, most specific first
 status: published                          # published | preprint | in-preparation | ongoing | legacy
 order: 40                                  # lower = earlier within a group

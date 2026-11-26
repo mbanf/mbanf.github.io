@@ -3,7 +3,7 @@ title: "Finding disease modules in molecular networks"
 subtitle: "The DREAM Disease Module Identification Challenge, and a recursive sparsification-and-clustering method submitted to it"
 start: 2016
 end: 2019
-era: carnegie
+era: genomics
 topics: [gene-regulation, geometric-dl]
 status: published
 order: 27

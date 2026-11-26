@@ -3,7 +3,7 @@ title: "bQTL-Predict: sequence models for binding variation"
 subtitle: "Predict, explain and design transcription-factor binding variation in maize with plant genomic foundation models"
 start: 2024
 end: null
-era: generegulation
+era: genomics
 topics: [genomic-fm, binding-variation, gene-regulation]
 status: ongoing
 order: 5

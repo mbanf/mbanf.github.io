@@ -3,7 +3,7 @@ title: "Plant Metabolic Network: enzymes, pathways and gene clusters for 22 geno
 subtitle: "A computational pipeline that predicts a plant's metabolic enzymes and pathways from its genome, and finds the gene clusters among them"
 start: 2015
 end: 2017
-era: carnegie
+era: genomics
 topics: [plant-metabolism]
 status: published
 order: 34

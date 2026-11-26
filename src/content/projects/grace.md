@@ -3,7 +3,7 @@ title: "GRACE: refining gene regulatory networks with Markov random fields"
 subtitle: "Every candidate regulatory link is re-evaluated in the context of functionally related links. Published in 2017, now reimplemented in Python with natural-language access."
 start: 2015
 end: 2026
-era: carnegie
+era: genomics
 topics: [gene-regulation]
 status: published
 order: 20

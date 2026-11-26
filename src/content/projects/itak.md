@@ -3,7 +3,7 @@ title: "iTAK: a census of plant regulatory proteins"
 subtitle: "Genome-wide prediction and classification of plant transcription factors, transcriptional regulators and protein kinases"
 start: 2015
 end: 2016
-era: carnegie
+era: genomics
 topics: [gene-regulation]
 status: published
 order: 36

@@ -3,7 +3,7 @@ title: "miP3: predicting microProteins"
 subtitle: "Software for predicting microProteins and the transcription factors they interfere with, from a sequenced genome"
 start: 2014
 end: 2015
-era: carnegie
+era: genomics
 topics: [gene-regulation]
 status: published
 order: 38

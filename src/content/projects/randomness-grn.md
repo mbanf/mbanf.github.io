@@ -3,7 +3,7 @@ title: "The reasonable effectiveness of randomness"
 subtitle: "A survey of randomised algorithms for scalable, integrative gene regulatory network inference, from Kolmogorov to random forests"
 start: 2020
 end: 2021
-era: generegulation
+era: genomics
 topics: [gene-regulation]
 status: published
 order: 22

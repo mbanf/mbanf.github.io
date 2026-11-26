@@ -3,7 +3,7 @@ title: "Genomic diversity of a nectar yeast"
 subtitle: "102 genomes of Metschnikowia reukaufii cluster into metabolically, not geographically, distinct lineages"
 start: 2016
 end: 2018
-era: carnegie
+era: genomics
 topics: [plant-metabolism]
 status: published
 order: 39

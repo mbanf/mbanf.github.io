@@ -3,7 +3,7 @@ title: "ARSK1: how roots sense phosphate"
 subtitle: "A regulatory-network view of phosphorus and iron deficiency that pointed to the kinase connecting nutrient sensing to TOR signalling"
 start: 2018
 end: 2023
-era: carnegie
+era: genomics
 topics: [gene-regulation]
 status: published
 order: 25

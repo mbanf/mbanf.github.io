@@ -3,7 +3,7 @@ title: "PLANTED: which gene to edit, in which tissue"
 subtitle: "A chromatin-informed platform on top of a plant genomic foundation model that predicts, designs and prioritizes tissue-specific gene editing targets across five species"
 start: 2026
 end: null
-era: generegulation
+era: genomics
 topics: [genomic-fm, gene-regulation]
 status: in-preparation
 order: 4

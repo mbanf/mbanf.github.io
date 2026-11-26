@@ -3,7 +3,7 @@ title: "METACLUSTER: when do metabolic gene clusters switch on?"
 subtitle: "A probabilistic framework for context-specific expression analysis of metabolic gene clusters"
 start: 2017
 end: 2019
-era: carnegie
+era: genomics
 topics: [plant-metabolism, gene-regulation]
 status: published
 order: 30

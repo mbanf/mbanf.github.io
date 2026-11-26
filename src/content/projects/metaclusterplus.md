@@ -3,7 +3,7 @@ title: "METACLUSTERplus: who regulates the cluster?"
 subtitle: "Probabilistic inference and visualisation of context-specific transcriptional regulation of biosynthetic gene clusters"
 start: 2021
 end: 2022
-era: generegulation
+era: genomics
 topics: [plant-metabolism, gene-regulation]
 status: published
 order: 32

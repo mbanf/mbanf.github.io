@@ -3,7 +3,7 @@ title: "The maize pan-cistrome and binding QTL"
 subtitle: "Where genetic variation changes transcription-factor occupancy, and how much of trait heritability that explains"
 start: 2020
 end: 2025
-era: generegulation
+era: genomics
 topics: [binding-variation, gene-regulation]
 status: published
 order: 10

@@ -1,8 +1,8 @@
 [
   { "name": "Perelyn", "logo": "", "word": "Perelyn", "what": "Chief AI Scientist · Munich · since 2023", "era": "perelyn" },
-  { "name": "Heinrich Heine University Düsseldorf", "logo": "/images/logos/hhu.png", "what": "Institute for Molecular Physiology · with Thomas Hartwig", "era": "generegulation" },
-  { "name": "Max Planck Institute for Plant Breeding Research", "logo": "/images/logos/mpipz.png", "what": "Collaboration · Cologne", "era": "generegulation" },
+  { "name": "Heinrich Heine University Düsseldorf", "logo": "/images/logos/hhu.png", "what": "Institute for Molecular Physiology · with Thomas Hartwig", "era": "genomics" },
+  { "name": "Max Planck Institute for Plant Breeding Research", "logo": "/images/logos/mpipz.png", "what": "Collaboration · Cologne", "era": "genomics" },
   { "name": "fabforce", "logo": "/images/logos/fabforce-mark.png", "word": "fabforce", "what": "Industrial data analysis & ML · 2019–2022", "era": "fabforce" },
-  { "name": "Carnegie Science", "logo": "/images/logos/carnegie-science.png", "what": "Feodor Lynen Research Fellow · Stanford", "era": "carnegie" },
+  { "name": "Carnegie Science", "logo": "/images/logos/carnegie-science.png", "what": "Feodor Lynen Research Fellow · Stanford", "era": "genomics" },
   { "name": "University of Siegen", "logo": "", "word": "Universität Siegen", "what": "Diploma & PhD · computer vision", "era": "siegen" }
 ]
