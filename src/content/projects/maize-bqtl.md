@@ -58,4 +58,4 @@ The *Nature Genetics* paper replaces ChIP of one factor with MOA-seq, which foot
 
 ## What I worked on
 
-The statistics of allele-specific occupancy, i.e. calling bias against the inbred and ChIP references and separating genetic from methylation-driven bQTL, and the modelling that connects bQTL to traits. That atlas is the training signal for the next project: [predicting, explaining and designing binding variation from sequence](/projects/bqtl-predict/).
+The statistics of allele-specific occupancy, i.e. calling bias against the inbred and ChIP references and separating genetic from methylation-driven bQTL, and the modelling that connects bQTL to traits.

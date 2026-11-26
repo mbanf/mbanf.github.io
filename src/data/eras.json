@@ -8,20 +8,20 @@
     "blurb": "Gene regulation and plant metabolism: Markov-random-field refinement of regulatory networks (GRACE), context-specific regulators of metabolism (MERIT), METACLUSTER for metabolic gene clusters, the Plant Metabolic Network pipeline and the network that led to ARSK1, then allele-specific binding and the maize pan-cistrome, and sequence and chromatin models that predict, explain and design regulation: TRIDENT, PLANTED and the bQTL work.",
     "logos": [
       {
-        "src": "/images/logos/carnegie-science.png",
-        "alt": "Carnegie Science"
-      },
-      {
-        "src": "/images/logos/stanford.png",
-        "alt": "Stanford University"
+        "src": "/images/logos/mpipz.png",
+        "alt": "Max Planck Institute for Plant Breeding Research"
       },
       {
         "src": "/images/logos/hhu.png",
         "alt": "Heinrich Heine University Düsseldorf"
       },
       {
-        "src": "/images/logos/mpipz.png",
-        "alt": "Max Planck Institute for Plant Breeding Research"
+        "src": "/images/logos/carnegie-science.png",
+        "alt": "Carnegie Science"
+      },
+      {
+        "src": "/images/logos/stanford.png",
+        "alt": "Stanford University"
       }
     ]
   },

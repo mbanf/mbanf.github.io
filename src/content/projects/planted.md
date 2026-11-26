@@ -26,5 +26,3 @@ PLANTED predicts, for a gene in a given tissue, how strongly it is expressed, an
 ## Status
 
 The manuscript (Banf & Hartwig) is in preparation. Methods, figures and results are held back until publication; this page is here to say that the work exists. Once the paper is out, the full description will follow.
-
-Related: [bQTL-Predict](/projects/bqtl-predict/) applies plant genomic foundation models to transcription factor binding variation in maize.
