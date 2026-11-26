@@ -14,7 +14,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const bySlug = Object.fromEntries(projects.map((p) => [p.id, p]));
 
 // Timeline: newest era first; within an era, ongoing and most recent work first.
-const erasDesc = [...eras].sort((a, b) => (b.end ?? 9999) - (a.end ?? 9999) || b.start - a.start);
+// Periods are listed in the order given in eras.json.
+const erasDesc = eras;
 const byEra = (id: string) =>
   projects
     .filter((p) => p.data.era === id)

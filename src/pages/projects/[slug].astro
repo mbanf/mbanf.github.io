@@ -30,7 +30,7 @@ const pubs = publications.filter((p) => p.project === project.id).sort((a, b) =>
 
 // Pager and related work follow the timeline order used on the home page.
 const all = await getCollection('projects');
-const eraRank = Object.fromEntries([...eras].sort((a, b) => (b.end ?? 9999) - (a.end ?? 9999) || b.start - a.start).map((e, i) => [e.id, i]));
+const eraRank = Object.fromEntries(eras.map((e, i) => [e.id, i]));
 const ordered = [...all].sort(
   (a, b) => eraRank[a.data.era] - eraRank[b.data.era] || (b.data.end ?? 9999) - (a.data.end ?? 9999) || b.data.start - a.data.start || a.data.order - b.data.order,
 );

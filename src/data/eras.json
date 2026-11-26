@@ -1,19 +1,19 @@
 [
   {
-    "id": "perelyn",
-    "title": "Graphs, language models and AI engineering",
-    "place": "Perelyn, Munich · Chief AI Scientist",
-    "start": 2023,
-    "end": null,
-    "blurb": "Topological deep learning, knowledge graphs that structure what language models retrieve and remember, and an AI software factory in which agents work between deterministic gates."
-  },
-  {
     "id": "genomics",
     "title": "Computational genomics",
     "place": "Carnegie Institution for Science, Stanford · Feodor Lynen Research Fellow, Rhee lab · since 2020 with Thomas Hartwig, Heinrich Heine University Düsseldorf",
     "start": 2014,
     "end": null,
     "blurb": "Gene regulation and plant metabolism: Markov-random-field refinement of regulatory networks (GRACE), context-specific regulators of metabolism (MERIT), METACLUSTER for metabolic gene clusters, the Plant Metabolic Network pipeline and the network that led to ARSK1, then allele-specific binding and the maize pan-cistrome, and sequence and chromatin models that predict, explain and design regulation: TRIDENT, PLANTED and the bQTL work."
+  },
+  {
+    "id": "perelyn",
+    "title": "Graphs, language models and AI engineering",
+    "place": "Perelyn, Munich · Chief AI Scientist",
+    "start": 2023,
+    "end": null,
+    "blurb": "Topological deep learning, knowledge graphs that structure what language models retrieve and remember, and an AI software factory in which agents work between deterministic gates."
   },
   {
     "id": "fabforce",
