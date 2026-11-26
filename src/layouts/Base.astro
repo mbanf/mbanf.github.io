@@ -42,7 +42,7 @@ const nav = [
   </head>
   <body>
     <header class="topbar" id="topbar">
-      <a class="brand" href={`${base}/`}><img src={`${base}/images/logo-mb-wide.png`} alt="" width="76" height="30" />{profile.name} <span>Research</span></a>
+      <a class="brand" href={`${base}/`}>{profile.name} <span>Research</span></a>
       <nav aria-label="Primary">
         {nav.map((n) => <a href={n.href} aria-current={section === n.key ? 'page' : undefined}>{n.label}</a>)}
       </nav>

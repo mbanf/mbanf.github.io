@@ -25,14 +25,12 @@ const byTopic = (id: string) =>
     .sort((a, b) => (b.data.end ?? 9999) - (a.data.end ?? 9999) || b.data.start - a.data.start || a.data.order - b.data.order);
 const yearSpan = (e: (typeof eras)[number]) => `${e.start} – ${e.end ?? 'now'}`;
 
-const firstYear = Math.min(...publications.map((p) => p.year));
 const papers = publications.filter((p) => !['poster', 'talk', 'in preparation', 'proceedings'].includes(p.type)).length;
 const heroStats = [
   { value: String(papers), label: 'Papers and preprints' },
   { value: String(projects.length), label: 'Projects on this site' },
   { value: String(topics.length), label: 'Research topics' },
   { value: String(funding.grants.length), label: 'Funded research programmes' },
-  { value: String(firstYear), label: 'First publication' },
 ];
 ---
 <Base section="work">
