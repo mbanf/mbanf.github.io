@@ -13,6 +13,18 @@ hero:
   caption: "The challenge: six anonymised molecular networks, single- and multi-network module prediction, scored by association of modules with 180 genome-wide association studies (Choobdar et al., Nature Methods 2019, Fig. 1)."
   fit: contain
 summary: "Dozens of methods promise to carve a large protein-interaction or co-expression network into biologically meaningful modules; nobody had compared them on an even footing. The DREAM Module Identification Challenge did — 75 methods, six network types, scored against 180 GWAS — and found that top algorithms recover complementary, trait-associated modules that mostly map to core disease pathways. I took part with a method based on recursive local graph sparsification and clustering."
+stats:
+  - { value: "75", label: "module identification methods" }
+  - { value: "6", label: "molecular networks" }
+  - { value: "180", label: "GWAS used for scoring" }
+  - { value: "42 + 33", label: "teams in the two sub-challenges" }
+findings:
+  - title: "A biological benchmark"
+    text: "Predicted modules were scored by their association with complex traits and diseases in 180 genome-wide association studies, not by a topological criterion."
+  - title: "Top methods are complementary"
+    text: "The best-performing algorithms recover different trait-associated modules, most of which correspond to core disease-relevant pathways and often contain therapeutic targets."
+  - title: "My entry: sparsify locally, cluster, recurse"
+    text: "Keep for each node only the edges that are strong relative to its neighbourhood, cluster the sparsified graph, and recurse into clusters that are still too large."
 role: "Participant in the challenge consortium; developed and submitted a module-detection method (recursive local graph sparsification and clustering), later written up as a preprint."
 collaborators: ["The DREAM Module Identification Challenge Consortium", "Sarvenaz Choobdar, Daniel Marbach and Sven Bergmann (organisers)"]
 links:
@@ -22,6 +34,8 @@ links:
     url: https://doi.org/10.1101/265553
   - label: "My method · Network module detection using recursive local graph sparsification and clustering (Preprints 2018)"
     url: ""
+  - label: "Code · NetworkModuleDetection on GitHub"
+    url: https://github.com/mbanf/NetworkModuleDetection
 ---
 
 ## The challenge

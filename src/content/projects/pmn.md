@@ -14,6 +14,20 @@ hero:
   fit: contain
 thumb: /images/projects/pmn-clusters.png
 summary: "To engineer or even understand plant metabolism you first need to know which enzymes and pathways a genome encodes. This pipeline produced metabolic pathway databases for 22 plant species and, with PlantClusterFinder, identified 11,969 metabolic gene clusters in 18 of them — the first genome-wide census of its kind, and the resource that METACLUSTER was built to interrogate."
+stats:
+  - { value: "22", label: "plant species with pathway databases" }
+  - { value: "11,969", label: "metabolic gene clusters in 18 species" }
+  - { value: "1,700+", label: "clusters with signature and tailoring enzymes" }
+  - { value: "43", label: "highly co-expressed clusters, 8 already known" }
+findings:
+  - title: "One pipeline from genome to pathways"
+    text: "E2P2 predicts enzymes, Pathway Tools assembles pathways, SAVI validates them and PlantClusterFinder finds physically clustered metabolic genes."
+  - title: "Gene clusters are widespread in plants"
+    text: "11,969 clusters in 18 species, far more than expected. More than 1,700 contain an enzyme that could build a specialised-metabolite scaffold and enzymes that could modify it."
+  - title: "Co-expression narrows the list"
+    text: "In four species with enough expression data, 43 clusters are highly co-expressed and contain signature and tailoring enzymes; eight of them were already known pathways."
+  - title: "How clusters arise"
+    text: "Patterns of genome organisation point to local gene duplication and, to a lesser extent, single-gene transposition."
 role: "Co-author; contributed to the PlantClusterFinder gene-cluster analysis and the co-expression analysis of signature/tailoring-enzyme clusters."
 collaborators: ["Pascal Schläpfer", "Peifen Zhang", "Chuan Wang", "Taehyong Kim", "Lee Chae", "Kate Dreher", "Seung Y. Rhee (Carnegie Institution for Science)", "and the Plant Metabolic Network team"]
 links:

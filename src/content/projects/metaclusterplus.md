@@ -13,13 +13,23 @@ hero:
   caption: "Cluster-level view for the marneral cluster in Arabidopsis: transcription-factor families (bottom) linked to the conditions and tissues (top) in which they are predicted to regulate the cluster."
   fit: contain
 summary: "METACLUSTER said when a gene cluster is active. METACLUSTERplus adds who switches it on: it integrates gene regulatory network architectures — for example from DAP-seq — with the expression contexts and cluster definitions, and infers which transcription-factor families drive each cluster's context-specific response. It also brings chord-diagram visualisations built for both exploration and publication."
+stats:
+  - { value: "6,057", label: "expression samples" }
+  - { value: "435", label: "treatments in 27 conditions and 9 tissues" }
+  - { value: "349", label: "transcription factors (DAP-seq)" }
+  - { value: "1.8M", label: "regulatory interactions" }
+findings:
+  - title: "From when to who"
+    text: "METACLUSTER said when a cluster is active. METACLUSTERplus adds which transcription-factor families are over-represented among the cluster genes that respond in that context."
+  - title: "Evidence is combined, not stacked"
+    text: "Hypergeometric tests on regulators are combined with the co-expression and signature-enzyme evidence through Fisher's method."
+  - title: "Two views per cluster"
+    text: "Chord diagrams link transcription-factor families to conditions and tissues at the cluster level, and to individual cluster genes. The thalianol and marneral clusters of Arabidopsis are the worked examples."
 role: "Sole author and developer; written at EducatedGuess.ai, my research vehicle between Carnegie and Perelyn."
 collaborators: []
 links:
   - label: "Preprint · bioRxiv 2022"
     url: https://doi.org/10.1101/2022.04.11.487835
-  - label: "Code · MetaclusterPlus on GitHub"
-    url: https://github.com/mbanf/MetaclusterPlus
 ---
 
 ## From expression to regulation

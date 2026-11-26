@@ -1,0 +1,1029 @@
+---
+// The AI software factory in action: a step rail, a live map of the components and a
+// detail panel with simulated tool output. No props. All steps are rendered at build
+// time; the script only toggles classes, so the first panel is readable without JS.
+//
+// The worked example (one module migrated from .NET Framework 4.8 to .NET 8) and every
+// number in the panels are illustrative.
+
+type Sim = { title: string; ok: boolean; rows: [string, string][] };
+type Stage = {
+  name: string;
+  sub: string;
+  title: string;
+  body: string; // trusted, authored HTML
+  tech: string;
+  nodes: string[];
+  edges: string[];
+  focus: number; // x centre of the stage's main node in the 940-wide map
+  sim: Sim | null;
+};
+
+const stages: Stage[] = [
+  {
+    name: 'Intake',
+    sub: 'Issue tracker',
+    title: 'A developer files a work item',
+    body: 'A ticket is created in the issue tracker: “Migrate AuthenticationService.cs from .NET Framework 4.8 to .NET 8.” The classifier checks whether the task suits the factory and triages it.',
+    tech: 'Trigger: webhook → classifier → orchestrator',
+    nodes: ['tracker', 'cls', 'orch'],
+    edges: ['fx-e-tracker', 'fx-e-cls'],
+    focus: 90,
+    sim: null,
+  },
+  {
+    name: 'Brain',
+    sub: 'Knowledge base',
+    title: 'Load context from the knowledge base',
+    body: 'The orchestrator asks the knowledge base: are there .NET migration rules, architecture documents, earlier migrations to use as a reference? The agent does not start from zero. It starts with what the organisation already knows.',
+    tech: 'Vector search · rules · templates · precedents',
+    nodes: ['orch', 'brain'],
+    edges: ['fx-e-brain'],
+    focus: 320,
+    sim: {
+      title: 'Knowledge base · vector search',
+      ok: true,
+      rows: [
+        ['Query', '“AuthenticationService .NET migration”'],
+        ['Hits', '3 documents'],
+        ['Rule', 'Guideline 4.2: LDAP → DirectoryServices'],
+        ['Template', 'migration-dotnet8-v2'],
+      ],
+    },
+  },
+  {
+    name: 'Spec',
+    sub: 'Migration plan',
+    title: 'Write the migration plan',
+    body: 'The spec agent analyses the legacy code and writes a structured plan: which APIs change, which dependencies are affected, which tests must pass. The strong model plans, the cheap one executes.',
+    tech: 'Model: frontier · output: 47 planned changes',
+    nodes: ['orch', 'router', 'spec'],
+    edges: ['fx-e-router', 'fx-e-o-spec'],
+    focus: 307,
+    sim: {
+      title: 'Model router',
+      ok: true,
+      rows: [
+        ['Task', 'Spec generation (complex)'],
+        ['Routing', '→ frontier model'],
+        ['Reason', 'Architecture decisions'],
+        ['Budget', '$0.22 estimated'],
+      ],
+    },
+  },
+  {
+    name: 'Tests',
+    sub: 'Against legacy',
+    title: 'Generate tests against the working code',
+    body: '<strong>Core principle:</strong> the existing code works. The factory generates tests against the legacy code and makes sure every one of them passes. These tests become the contract for the migration.',
+    tech: '42 tests generated · 42/42 passed · coverage 87%',
+    nodes: ['orch', 'harness', 'trace'],
+    edges: ['fx-e-spec-har', 'fx-e-o-har', 'fx-e-trace'],
+    focus: 441,
+    sim: {
+      title: 'Tracing · trace',
+      ok: true,
+      rows: [
+        ['Trace', 'test-gen-auth-001'],
+        ['Tests', '42 generated'],
+        ['Passed', '42 / 42'],
+        ['Coverage', '87%'],
+        ['Cost', '$0.05'],
+      ],
+    },
+  },
+  {
+    name: 'Implement',
+    sub: '.NET 4.8 → 8',
+    title: 'Migrate the code',
+    body: 'The harness agent carries out the migration: System.Web.Security → AspNetCore.Authentication, WCF → Minimal API, ConfigurationManager → IConfiguration with dependency injection. Everything follows the spec.',
+    tech: '5 files · 2,800 LOC generated · model: efficient',
+    nodes: ['orch', 'harness', 'router', 'trace'],
+    edges: ['fx-e-o-har', 'fx-e-router', 'fx-e-trace'],
+    focus: 441,
+    sim: {
+      title: 'Tracing · generation',
+      ok: true,
+      rows: [
+        ['Agent', 'Harness'],
+        ['Model', 'Efficient model'],
+        ['Input', '3,200 tokens'],
+        ['Output', '2,800 tokens'],
+        ['Files', '5 migrated'],
+      ],
+    },
+  },
+  {
+    name: 'Verify',
+    sub: '3 gates',
+    title: 'Three-gate verification',
+    body: '<strong>Gate 1:</strong> lint and all 42 tests must pass.<br /><strong>Gate 2:</strong> an LLM judge scores the migration against the spec (87%).<br /><strong>Gate 3:</strong> automated security scan.<br />A failed gate sends the change back through an automatic rework loop.',
+    tech: '39/42 → rework → 42/42 · judge 87% · security OK',
+    nodes: ['orch', 'verifier', 'harness', 'trace', 'errors'],
+    edges: ['fx-e-har-ver', 'fx-e-o-ver', 'fx-e-rework', 'fx-e-trace', 'fx-e-errors'],
+    focus: 575,
+    sim: {
+      title: 'Error tracking · rework alert',
+      ok: false,
+      rows: [
+        ['Severity', 'Warning'],
+        ['Gate 1', '3 tests failed'],
+        ['Action', 'Rework loop triggered'],
+        ['Retry', '42/42 passed'],
+      ],
+    },
+  },
+  {
+    name: 'Review',
+    sub: 'Human',
+    title: 'A human decides',
+    body: 'The migrated code reaches a developer as a pull request. Not as a surprise, but fully documented: what changed and why, which tests pass, what the judge said.',
+    tech: 'Pull request with a complete audit trail',
+    nodes: ['orch', 'review', 'tracker'],
+    edges: ['fx-e-ver-rev', 'fx-e-o-rev'],
+    focus: 709,
+    sim: {
+      title: 'Issue tracker · pull request',
+      ok: true,
+      rows: [
+        ['PR', '#847: Migrate AuthService'],
+        ['Changes', '+2,800 / −3,200 LOC'],
+        ['Tests', '42/42 passed'],
+        ['Judge', '87% · pass with remarks'],
+        ['Review', 'Assigned: dev team'],
+      ],
+    },
+  },
+  {
+    name: 'Merge',
+    sub: 'Integration',
+    title: 'Integrate and learn',
+    body: 'After approval the code is merged. The factory records what worked and what needed rework. Those lessons flow back into the knowledge base, so the next run is better and cheaper.',
+    tech: 'Cost: $0.33 · duration: 47 s · feature parity: 100%',
+    nodes: ['orch', 'merge', 'brain', 'trace'],
+    edges: ['fx-e-rev-mer', 'fx-e-o-mer', 'fx-e-brain', 'fx-e-trace'],
+    focus: 843,
+    sim: {
+      title: 'Tracing · run summary',
+      ok: true,
+      rows: [
+        ['Status', 'Completed'],
+        ['Total cost', '$0.33'],
+        ['Duration', '47 seconds'],
+        ['Feature parity', '100%'],
+        ['Next run', '≈40% cheaper'],
+      ],
+    },
+  },
+];
+
+const N = stages.length;
+const live = stages.map((s) => ({ n: s.nodes, e: s.edges, x: s.focus }));
+---
+
+<section class="fx" data-fx data-live={JSON.stringify(live)} aria-label="Interactive walkthrough: the AI software factory in action">
+  <header class="fx-head">
+    <span class="fx-eyebrow">Walkthrough · legacy migration</span>
+    <span class="fx-note">Illustrative run. All output is simulated.</span>
+  </header>
+
+  <ol class="fx-rail" aria-label="Pipeline steps">
+    {stages.map((st, i) => (
+      <li>
+        <button type="button" class="fx-step" data-fx-go={i} aria-label={`Step ${i + 1} of ${N}: ${st.name}`}>
+          <span class="fx-dot">{i + 1}</span>
+          <span class="fx-name">{st.name}</span>
+          <span class="fx-sub">{st.sub}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+
+  <div class="fx-topo" data-fx-topo tabindex="0" role="group" aria-label="Map of the factory components. Scroll horizontally on small screens.">
+    <svg viewBox="0 0 940 326" role="img" aria-label="System map: an issue tracker feeds a classifier (System 1), which hands work to the orchestrator of the factory core (System 2). The orchestrator drives spec agent, harness, verifier, human review and merge, and uses a knowledge base, a model router, tracing and error tracking. Every step is written to an append-only event log.">
+      <defs>
+        <marker id="fx-arrow" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><polygon class="fx-mk" points="0 0,6 2,0 4" /></marker>
+        <marker id="fx-arrow-rw" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><polygon class="fx-mk-rw" points="0 0,6 2,0 4" /></marker>
+        <marker id="fx-arrow-on" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><polygon class="fx-mk-on" points="0 0,6 2,0 4" /></marker>
+      </defs>
+
+      <rect class="fx-zone-s1" x="18" y="72" width="144" height="86" rx="12" />
+      <rect class="fx-zone-s2" x="238" y="72" width="674" height="186" rx="12" />
+      <text class="fx-zone fx-zone-t1" x="90" y="87" text-anchor="middle">System 1</text>
+      <text class="fx-zone fx-zone-t2" x="405" y="87" text-anchor="middle">System 2 · Factory core</text>
+
+      <path class="fx-edge" id="fx-e-tracker" d="M 90 46 L 90 94" />
+      <path class="fx-edge" id="fx-e-cls" d="M 150 120 L 248 120" />
+      <path class="fx-edge fx-svc" id="fx-e-brain" d="M 320 46 L 320 96" />
+      <path class="fx-edge fx-svc" id="fx-e-router" d="M 490 46 L 490 96" />
+      <path class="fx-edge fx-svc" id="fx-e-trace" d="M 660 46 L 660 96" />
+      <path class="fx-edge fx-svc" id="fx-e-errors" d="M 830 46 L 830 96" />
+      <path class="fx-edge" id="fx-e-o-spec" d="M 307 144 L 307 194" />
+      <path class="fx-edge" id="fx-e-o-har" d="M 441 144 L 441 194" />
+      <path class="fx-edge" id="fx-e-o-ver" d="M 575 144 L 575 194" />
+      <path class="fx-edge" id="fx-e-o-rev" d="M 709 144 L 709 194" />
+      <path class="fx-edge" id="fx-e-o-mer" d="M 843 144 L 843 194" />
+      <path class="fx-edge" id="fx-e-spec-har" d="M 364 220 L 382 220" />
+      <path class="fx-edge" id="fx-e-har-ver" d="M 498 220 L 516 220" />
+      <path class="fx-edge" id="fx-e-ver-rev" d="M 632 220 L 650 220" />
+      <path class="fx-edge" id="fx-e-rev-mer" d="M 766 220 L 784 220" />
+      <path class="fx-edge fx-rework" id="fx-e-rework" d="M 575 246 C 575 280, 441 280, 441 248" />
+      <text class="fx-rw-label" x="508" y="286" text-anchor="middle">Rework</text>
+
+      <g class="fx-tn" data-n="tracker"><rect class="fx-box fx-ext" x="30" y="8" width="120" height="38" rx="8" /><text class="fx-lbl" x="90" y="25" text-anchor="middle">Issue tracker</text><text class="fx-sublbl" x="90" y="38" text-anchor="middle">Repos &amp; boards</text></g>
+      <g class="fx-tn" data-n="brain"><rect class="fx-box fx-ext" x="250" y="8" width="140" height="38" rx="8" /><text class="fx-lbl" x="320" y="25" text-anchor="middle">Brain</text><text class="fx-sublbl" x="320" y="38" text-anchor="middle">Knowledge base</text></g>
+      <g class="fx-tn" data-n="router"><rect class="fx-box fx-ext" x="420" y="8" width="140" height="38" rx="8" /><text class="fx-lbl" x="490" y="25" text-anchor="middle">Model router</text><text class="fx-sublbl" x="490" y="38" text-anchor="middle">Risk → model</text></g>
+      <g class="fx-tn" data-n="trace"><rect class="fx-box fx-ext" x="590" y="8" width="140" height="38" rx="8" /><text class="fx-lbl" x="660" y="25" text-anchor="middle">Tracing</text><text class="fx-sublbl" x="660" y="38" text-anchor="middle">Traces &amp; evals</text></g>
+      <g class="fx-tn" data-n="errors"><rect class="fx-box fx-ext" x="760" y="8" width="140" height="38" rx="8" /><text class="fx-lbl" x="830" y="25" text-anchor="middle">Error tracking</text><text class="fx-sublbl" x="830" y="38" text-anchor="middle">Alerts</text></g>
+
+      <g class="fx-tn" data-n="cls"><rect class="fx-box fx-s1" x="30" y="96" width="120" height="48" rx="8" /><text class="fx-lbl fx-lbl-s1" x="90" y="118" text-anchor="middle">Classifier</text><text class="fx-sublbl" x="90" y="132" text-anchor="middle">Intake &amp; triage</text></g>
+      <g class="fx-tn" data-n="orch"><rect class="fx-box fx-hub" x="250" y="96" width="650" height="48" rx="8" /><text class="fx-lbl fx-lbl-hub" x="575" y="118" text-anchor="middle">Orchestrator</text><text class="fx-sublbl fx-sublbl-hub" x="575" y="132" text-anchor="middle">State machine · event emitter · coordinator</text></g>
+
+      <g class="fx-tn" data-n="spec"><rect class="fx-box" x="250" y="196" width="114" height="48" rx="8" /><text class="fx-lbl" x="307" y="218" text-anchor="middle">Spec agent</text><text class="fx-sublbl" x="307" y="232" text-anchor="middle">Plan &amp; decisions</text></g>
+      <g class="fx-tn" data-n="harness"><rect class="fx-box" x="384" y="196" width="114" height="48" rx="8" /><text class="fx-lbl" x="441" y="218" text-anchor="middle">Harness</text><text class="fx-sublbl" x="441" y="232" text-anchor="middle">Tests &amp; code</text></g>
+      <g class="fx-tn" data-n="verifier"><rect class="fx-box" x="518" y="196" width="114" height="48" rx="8" /><text class="fx-lbl" x="575" y="218" text-anchor="middle">Verifier</text><text class="fx-sublbl" x="575" y="232" text-anchor="middle">3-gate pipeline</text></g>
+      <g class="fx-tn" data-n="review"><rect class="fx-box" x="652" y="196" width="114" height="48" rx="8" /><text class="fx-lbl" x="709" y="218" text-anchor="middle">Review</text><text class="fx-sublbl" x="709" y="232" text-anchor="middle">Human</text></g>
+      <g class="fx-tn" data-n="merge"><rect class="fx-box" x="786" y="196" width="114" height="48" rx="8" /><text class="fx-lbl" x="843" y="218" text-anchor="middle">Merge</text><text class="fx-sublbl" x="843" y="232" text-anchor="middle">Integration</text></g>
+
+      <g class="fx-tn fx-on" data-n="log"><rect class="fx-log" x="30" y="298" width="870" height="22" rx="6" /><text class="fx-zone fx-zone-log" x="465" y="313" text-anchor="middle">Event log · append-only bus · every step is recorded</text></g>
+    </svg>
+  </div>
+
+  <div class="fx-detail" aria-live="polite">
+    <div class="fx-panel fx-solo" data-fx-panel="-1">
+      <div class="fx-text">
+        <div class="fx-step-eyebrow">System overview</div>
+        <h4>How the components work together</h4>
+        <p>The pipeline starts with a work item in the issue tracker and ends with a merged, verified pull request. Press “Next step”: the rail shows where the run is, the map lights up the systems involved, and this panel shows what they would print.</p>
+      </div>
+    </div>
+    {stages.map((st, i) => (
+      <div class={`fx-panel${st.sim ? '' : ' fx-solo'}`} data-fx-panel={i} hidden>
+        <div class="fx-text">
+          <div class="fx-step-eyebrow">Step {i + 1} of {N} · {st.name}</div>
+          <h4>{st.title}</h4>
+          <p set:html={st.body} />
+          <p class="fx-tech">{st.tech}</p>
+        </div>
+        {st.sim && (
+          <div class="fx-sim">
+            <div class="fx-sim-bar">
+              <span class={`fx-sim-dot ${st.sim.ok ? 'fx-ok' : 'fx-warn'}`} />
+              <span class="fx-sim-dot" />
+              <span class="fx-sim-dot" />
+              <span class="fx-sim-title">{st.sim.title}</span>
+            </div>
+            <dl class="fx-sim-body">
+              {st.sim.rows.map(([k, v]) => (
+                <div class="fx-sim-row">
+                  <dt>{k}</dt>
+                  <dd class={st.sim!.ok ? '' : 'fx-err'}>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="fx-sim-tag">Simulated output</div>
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+
+  <div class="fx-controls">
+    <button type="button" class="fx-btn" data-fx-prev disabled>Back</button>
+    <button type="button" class="fx-btn fx-primary" data-fx-next>Next step</button>
+    <button type="button" class="fx-btn" data-fx-auto aria-pressed="false">Auto-play</button>
+    <span class="fx-counter" data-fx-counter aria-hidden="true"></span>
+  </div>
+</section>
+
+<style>
+  /* Tokens come from the global stylesheet; the fallbacks keep the component usable alone. */
+  .fx {
+    --fx-card: var(--card, #ffffff);
+    --fx-card-warm: var(--card-warm, #fdfcfa);
+    --fx-band: var(--band, #efe9df);
+    --fx-ink: var(--ink, #1c1a19);
+    --fx-body: var(--body, #3b3734);
+    --fx-label: var(--label, #66605a);
+    --fx-tert: var(--tert, #857e76);
+    --fx-line: var(--line, #e8e3da);
+    --fx-line-2: var(--line-2, #e2dacf);
+    --fx-line-3: var(--line-3, #d6cec2);
+    --fx-coral: var(--coral, #ff5a50);
+    --fx-green: var(--green, #2f8f5f);
+    --fx-green-text: var(--green-text, #27744e);
+    --fx-amber: var(--amber, #d4860b);
+    --fx-red-text: var(--red-text, #a63a2f);
+    --fx-blue-text: var(--blue-text, #1e4e8c);
+    --fx-purple: var(--purple, #6b4fa0);
+    --fx-purple-bg: var(--purple-bg, #f0ecf7);
+    --fx-purple-text: var(--purple-text, #5a3f8a);
+    --fx-display: var(--display, 'Newsreader', Georgia, 'Times New Roman', serif);
+    --fx-sans: var(--sans, 'Geist', 'Helvetica Neue', Arial, sans-serif);
+    --fx-mono: var(--mono, 'Geist Mono', 'SF Mono', Menlo, Consolas, monospace);
+
+    /* Layout adapts to the width of the component, not of the viewport. */
+    container: fx / inline-size;
+    margin: 36px 0;
+    border: 1px solid var(--fx-line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--fx-card);
+    color: var(--fx-body);
+    font-family: var(--fx-sans);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: left;
+  }
+  .fx *,
+  .fx *::before,
+  .fx *::after {
+    box-sizing: border-box;
+  }
+
+  .fx-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 14px 20px 0;
+  }
+  .fx-eyebrow {
+    font: 400 11px var(--fx-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fx-label);
+  }
+  .fx-note {
+    font: 400 11px var(--fx-mono);
+    color: var(--fx-tert);
+  }
+
+  /* rail */
+  .fx-rail {
+    list-style: none;
+    margin: 0;
+    padding: 18px 12px 12px;
+    display: flex;
+  }
+  .fx-rail li {
+    flex: 1 1 0;
+    min-width: 0;
+    position: relative;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+  }
+  .fx-rail li + li::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--fx-line-2);
+    transition: background 0.4s;
+  }
+  .fx-rail li.fx-done::before {
+    background: var(--fx-green);
+  }
+  .fx-rail li.fx-active::before {
+    background: repeating-linear-gradient(90deg, var(--fx-coral) 0 6px, transparent 6px 10px);
+    background-size: 10px 2px;
+    animation: fx-rail-flow 0.6s linear infinite;
+  }
+  @keyframes fx-rail-flow {
+    to {
+      background-position: 10px 0;
+    }
+  }
+  .fx-step {
+    appearance: none;
+    border: 0;
+    background: none;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+  .fx-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--fx-card);
+    border: 2px solid var(--fx-line-2);
+    font: 500 11px var(--fx-mono);
+    color: var(--fx-label);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background 0.3s,
+      border-color 0.3s,
+      color 0.3s,
+      box-shadow 0.3s;
+  }
+  .fx-step:hover .fx-dot {
+    border-color: var(--fx-tert);
+  }
+  .fx-rail li.fx-done .fx-dot {
+    background: var(--fx-green);
+    border-color: var(--fx-green);
+    color: #fff;
+  }
+  .fx-rail li.fx-active .fx-dot {
+    background: var(--fx-coral);
+    border-color: var(--fx-coral);
+    color: #fff;
+    box-shadow: 0 0 0 5px rgba(255, 90, 80, 0.16);
+  }
+  .fx-name {
+    font: 400 13px var(--fx-sans);
+    color: var(--fx-ink);
+    margin-top: 5px;
+    transition: color 0.3s;
+  }
+  .fx-rail li.fx-active .fx-name {
+    color: var(--fx-coral);
+    font-weight: 500;
+  }
+  .fx-rail li.fx-done .fx-name {
+    color: var(--fx-green-text);
+  }
+  .fx-sub {
+    font: 400 10px var(--fx-mono);
+    color: var(--fx-label);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .fx-step:focus-visible {
+    outline: none;
+  }
+  .fx-step:focus-visible .fx-dot {
+    outline: 2px solid var(--fx-ink);
+    outline-offset: 3px;
+  }
+  @container fx (max-width: 760px) {
+    .fx-sub {
+      display: none;
+    }
+    .fx-name {
+      font-size: 11px;
+    }
+  }
+  @container fx (max-width: 520px) {
+    .fx-name {
+      display: none;
+    }
+    .fx-rail {
+      padding: 16px 6px 12px;
+    }
+  }
+
+  /* live map */
+  .fx-topo {
+    border-top: 1px solid var(--fx-line);
+    padding: 14px 20px 10px;
+    background: var(--fx-card-warm);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .fx-topo:focus-visible {
+    outline: 2px solid var(--fx-ink);
+    outline-offset: -2px;
+  }
+  .fx-topo svg {
+    display: block;
+    width: 100%;
+    min-width: 660px;
+    height: auto;
+  }
+  .fx-topo text {
+    font-family: var(--fx-sans);
+  }
+  .fx-zone-s1 {
+    fill: var(--fx-purple);
+    fill-opacity: 0.04;
+  }
+  .fx-zone-s2 {
+    fill: var(--fx-blue-text);
+    fill-opacity: 0.025;
+  }
+  .fx-box {
+    fill: var(--fx-card);
+    stroke: var(--fx-line-3);
+    stroke-width: 1;
+    transition:
+      stroke 0.3s,
+      stroke-width 0.3s;
+  }
+  .fx-box.fx-ext {
+    fill: var(--fx-band);
+    stroke: var(--fx-line-2);
+  }
+  .fx-box.fx-hub {
+    fill: var(--fx-ink);
+    stroke: var(--fx-ink);
+  }
+  .fx-box.fx-s1 {
+    fill: var(--fx-purple-bg);
+    stroke: var(--fx-purple);
+  }
+  .fx-log {
+    fill: var(--fx-band);
+    stroke: var(--fx-line);
+    stroke-width: 1;
+  }
+  .fx-lbl {
+    font: 500 12px var(--fx-sans);
+    fill: var(--fx-ink);
+  }
+  .fx-lbl.fx-lbl-hub {
+    fill: #fff;
+  }
+  .fx-lbl.fx-lbl-s1 {
+    fill: var(--fx-purple-text);
+  }
+  .fx-sublbl {
+    font: 400 9px var(--fx-mono);
+    fill: var(--fx-label);
+  }
+  .fx-sublbl.fx-sublbl-hub {
+    fill: rgba(255, 255, 255, 0.65);
+  }
+  .fx-zone {
+    font: 400 9px var(--fx-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .fx-zone-t1 {
+    fill: var(--fx-purple-text);
+  }
+  .fx-zone-t2 {
+    fill: var(--fx-blue-text);
+  }
+  .fx-zone-log {
+    fill: var(--fx-label);
+  }
+  .fx-tn {
+    transition: opacity 0.35s;
+  }
+  .fx-edge {
+    stroke: var(--fx-line-3);
+    stroke-width: 1.5;
+    fill: none;
+    marker-end: url(#fx-arrow);
+    transition:
+      opacity 0.35s,
+      stroke 0.3s;
+  }
+  .fx-edge.fx-svc {
+    stroke-dasharray: 3 3;
+    marker-end: none;
+  }
+  .fx-edge.fx-rework {
+    stroke: var(--fx-amber);
+    stroke-dasharray: 4 3;
+    marker-end: url(#fx-arrow-rw);
+  }
+  .fx-mk {
+    fill: var(--fx-line-3);
+  }
+  .fx-mk-rw {
+    fill: var(--fx-amber);
+  }
+  .fx-mk-on {
+    fill: var(--fx-coral);
+  }
+  .fx-rw-label {
+    font: 400 8px var(--fx-mono);
+    fill: var(--fx-amber);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  svg.fx-live .fx-tn {
+    opacity: 0.38;
+  }
+  svg.fx-live .fx-tn.fx-on {
+    opacity: 1;
+  }
+  svg.fx-live .fx-edge {
+    opacity: 0.3;
+  }
+  svg.fx-live .fx-edge.fx-on {
+    opacity: 1;
+    stroke: var(--fx-coral);
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+    marker-end: url(#fx-arrow-on);
+    animation: fx-dash 0.8s linear infinite;
+  }
+  svg.fx-live .fx-edge.fx-svc.fx-on {
+    marker-end: none;
+  }
+  svg.fx-live .fx-edge.fx-rework.fx-on {
+    stroke: var(--fx-amber);
+    marker-end: url(#fx-arrow-rw);
+  }
+  svg.fx-live .fx-tn.fx-on .fx-box {
+    stroke: var(--fx-coral);
+    stroke-width: 2;
+  }
+  @keyframes fx-dash {
+    to {
+      stroke-dashoffset: -18;
+    }
+  }
+  @container fx (max-width: 640px) {
+    .fx-topo {
+      padding: 10px 8px 6px;
+    }
+  }
+
+  /* detail panel */
+  .fx-detail {
+    border-top: 1px solid var(--fx-line);
+    padding: 22px 28px;
+    min-height: 212px;
+  }
+  .fx-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 28px;
+    align-items: start;
+    animation: fx-fade 0.3s ease both;
+  }
+  .fx-panel[hidden] {
+    display: none;
+  }
+  .fx-panel.fx-solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @keyframes fx-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .fx-text {
+    min-width: 0;
+    max-width: 68ch;
+  }
+  .fx-step-eyebrow {
+    font: 400 11px var(--fx-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fx-coral);
+    margin-bottom: 8px;
+  }
+  .fx-detail h4 {
+    font: 400 17px/1.3 var(--fx-sans);
+    letter-spacing: 0;
+    color: var(--fx-ink);
+    margin: 0 0 8px;
+  }
+  .fx-detail p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--fx-body);
+    margin: 0;
+  }
+  .fx-detail p :global(strong) {
+    font-weight: 500;
+    color: var(--fx-ink);
+  }
+  .fx-detail p.fx-tech {
+    font: 400 11px/1.5 var(--fx-mono);
+    color: var(--fx-coral);
+    margin-top: 10px;
+  }
+  .fx-sim {
+    min-width: 0;
+    background: var(--fx-card);
+    border: 1px solid var(--fx-line);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    animation: fx-slide 0.4s ease both;
+  }
+  @keyframes fx-slide {
+    from {
+      opacity: 0;
+      transform: translateX(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .fx-sim-bar {
+    min-height: 28px;
+    background: var(--fx-band);
+    border-bottom: 1px solid var(--fx-line);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .fx-sim-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--fx-line-3);
+    flex: none;
+  }
+  .fx-sim-dot.fx-ok {
+    background: var(--fx-green);
+  }
+  .fx-sim-dot.fx-warn {
+    background: var(--fx-amber);
+  }
+  .fx-sim-title {
+    font: 400 10px var(--fx-mono);
+    color: var(--fx-label);
+    margin-left: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1;
+  }
+  .fx-sim-tag {
+    font: 400 9px var(--fx-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fx-tert);
+    padding: 6px 12px 7px;
+    border-top: 1px solid var(--fx-line);
+    background: var(--fx-card-warm);
+  }
+  .fx-sim-body {
+    margin: 0;
+    padding: 10px 12px;
+    font: 400 11px/1.6 var(--fx-mono);
+    color: var(--fx-body);
+  }
+  .fx-sim-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+    border-bottom: 1px solid var(--fx-line);
+  }
+  .fx-sim-row:last-child {
+    border: 0;
+  }
+  .fx-sim-row dt {
+    color: var(--fx-label);
+    flex-shrink: 0;
+  }
+  .fx-sim-row dd {
+    margin: 0;
+    text-align: right;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-weight: 500;
+    color: var(--fx-ink);
+  }
+  .fx-sim-row dd.fx-err {
+    color: var(--fx-red-text);
+  }
+  @container fx (max-width: 760px) {
+    .fx-detail {
+      padding: 18px;
+      min-height: 0;
+    }
+    .fx-panel {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+  }
+
+  /* controls */
+  .fx-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-top: 1px solid var(--fx-line);
+    background: var(--fx-band);
+  }
+  .fx-btn {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--fx-line-3);
+    background: var(--fx-card);
+    color: var(--fx-ink);
+    font: 400 12.5px var(--fx-sans);
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      color 0.15s,
+      border-color 0.15s,
+      opacity 0.15s;
+  }
+  .fx-btn:hover:not(:disabled) {
+    background: var(--fx-ink);
+    color: #fff;
+    border-color: var(--fx-ink);
+  }
+  .fx-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .fx-btn.fx-primary {
+    background: var(--fx-ink);
+    color: #fff;
+    border-color: var(--fx-ink);
+  }
+  .fx-btn.fx-primary:hover:not(:disabled) {
+    opacity: 0.85;
+  }
+  .fx-btn:focus-visible {
+    outline: 2px solid var(--fx-ink);
+    outline-offset: 3px;
+  }
+  .fx-counter {
+    font: 400 12px var(--fx-mono);
+    color: var(--fx-label);
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  @container fx (max-width: 760px) {
+    .fx-controls {
+      padding: 12px 18px;
+    }
+  }
+  @container fx (max-width: 400px) {
+    .fx-controls {
+      padding: 12px;
+      gap: 6px;
+    }
+    .fx-btn {
+      padding: 0 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fx-rail li.fx-active::before,
+    svg.fx-live .fx-edge.fx-on,
+    .fx-panel,
+    .fx-sim {
+      animation: none !important;
+    }
+    .fx-tn,
+    .fx-edge,
+    .fx-dot,
+    .fx-name,
+    .fx-box {
+      transition: none !important;
+    }
+  }
+  @media print {
+    .fx-controls {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Progressive enhancement: the markup already contains every step; this only moves
+  // the "current step" marker. One controller per .fx root, so the component can be
+  // mounted more than once.
+  type Live = { n: string[]; e: string[]; x: number };
+
+  function initFactory(root: HTMLElement) {
+    if (root.dataset.fxReady) return;
+    root.dataset.fxReady = '1';
+
+    const live: Live[] = JSON.parse(root.dataset.live || '[]');
+    const N = live.length;
+    const railItems = Array.from(root.querySelectorAll<HTMLLIElement>('.fx-rail li'));
+    const svg = root.querySelector<SVGSVGElement>('.fx-topo svg')!;
+    const topo = root.querySelector<HTMLElement>('[data-fx-topo]')!;
+    const nodes = Array.from(svg.querySelectorAll<SVGGElement>('.fx-tn'));
+    const edges = Array.from(svg.querySelectorAll<SVGPathElement>('.fx-edge'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-fx-panel]'));
+    const prev = root.querySelector<HTMLButtonElement>('[data-fx-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-fx-next]')!;
+    const auto = root.querySelector<HTMLButtonElement>('[data-fx-auto]')!;
+    const counter = root.querySelector<HTMLElement>('[data-fx-counter]')!;
+
+    let idx = -1;
+    let timer: number | undefined;
+
+    function render() {
+      railItems.forEach((li, i) => {
+        li.classList.toggle('fx-active', i === idx);
+        li.classList.toggle('fx-done', i < idx);
+        const b = li.querySelector('button');
+        if (b) {
+          if (i === idx) b.setAttribute('aria-current', 'step');
+          else b.removeAttribute('aria-current');
+        }
+      });
+
+      const on = idx >= 0 ? live[idx] : null;
+      svg.classList.toggle('fx-live', !!on);
+      nodes.forEach((g) => {
+        const n = g.dataset.n || '';
+        g.classList.toggle('fx-on', n === 'log' || (!!on && on.n.includes(n)));
+      });
+      edges.forEach((p) => p.classList.toggle('fx-on', !!on && on.e.includes(p.id)));
+
+      panels.forEach((p) => {
+        p.hidden = Number(p.dataset.fxPanel) !== idx;
+      });
+
+      counter.textContent = idx >= 0 ? `${idx + 1} / ${N}` : '';
+      prev.disabled = idx < 0;
+      next.disabled = idx >= N - 1;
+
+      // On narrow screens the map scrolls sideways: keep the active stage in view.
+      if (on && topo.scrollWidth > topo.clientWidth + 1) {
+        const target = (on.x / 940) * topo.scrollWidth - topo.clientWidth / 2;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        topo.scrollTo({ left: Math.max(0, target), behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+
+    function go(i: number) {
+      idx = Math.max(-1, Math.min(N - 1, i));
+      render();
+    }
+
+    function stop() {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+      auto.textContent = 'Auto-play';
+      auto.setAttribute('aria-pressed', 'false');
+    }
+
+    function play() {
+      go(-1);
+      auto.textContent = 'Stop';
+      auto.setAttribute('aria-pressed', 'true');
+      timer = window.setInterval(() => {
+        if (idx >= N - 1) return stop();
+        go(idx + 1);
+        if (idx >= N - 1) stop();
+      }, 3000);
+    }
+
+    prev.addEventListener('click', () => {
+      stop();
+      go(idx - 1);
+    });
+    next.addEventListener('click', () => {
+      stop();
+      go(idx + 1);
+    });
+    auto.addEventListener('click', () => (timer !== undefined ? stop() : play()));
+    root.querySelectorAll<HTMLButtonElement>('[data-fx-go]').forEach((b) =>
+      b.addEventListener('click', () => {
+        stop();
+        go(Number(b.dataset.fxGo));
+      }),
+    );
+
+    // Arrow keys step through the run while focus is inside the component.
+    root.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.target === topo) return; // let the map scroll with the arrow keys
+      if (e.key === 'ArrowRight' && idx < N - 1) {
+        stop();
+        go(idx + 1);
+        e.preventDefault();
+      } else if (e.key === 'ArrowLeft' && idx >= 0) {
+        stop();
+        go(idx - 1);
+        e.preventDefault();
+      }
+    });
+
+    // Do not keep a timer running on a page nobody is looking at.
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+    });
+
+    render();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-fx]').forEach(initFactory);
+</script>

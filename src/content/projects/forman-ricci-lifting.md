@@ -1,55 +1,77 @@
 ---
-title: "Curvature, lifting and over-squashing"
-subtitle: "Topological deep learning: Forman–Ricci curvature as a guide from graphs to hypergraphs, and the TopoBench ecosystem"
+title: "Curvature-guided lifting against over-squashing"
+subtitle: "Forman–Ricci curvature finds a graph's backbone; lifting it to hyperedges shortens the paths that message passing cannot cross"
 start: 2024
-end: null
+end: 2026
 era: perelyn
 topics: [geometric-dl]
-status: ongoing
+status: published
 order: 40
 demo: forman
 hero:
-  src: /images/projects/forman-hero.png
-  alt: "A graph, its edges annotated with Forman–Ricci curvature, and the resulting hypergraph whose hyperedges cover the graph's backbone."
-  caption: "Structural lifting γ: G → H. Edges with very negative curvature form the network backbone; the lifting turns them into hyperedges that carry messages across bottlenecks."
+  src: /images/projects/forman-ricci-lifting-hero.png
+  alt: "Three panels: a graph G with two dense clusters joined by a chain; the same graph with a Forman–Ricci curvature value on every edge and a histogram of the values split at a threshold θ; the resulting hypergraph H with red and blue hyperedges."
+  caption: "Structural lifting γ: G → H for θ = −1 on an unweighted graph. Red hyperedges collect edges with Ric_F ≥ θ, blue ones edges with Ric_F < θ (Banf et al., HOOC 2025, Fig. 3)."
   fit: contain
-summary: "Message passing on a graph squashes information that has to travel far or through bottlenecks. Forman–Ricci curvature is an edge statistic from discrete differential geometry that finds exactly those bottleneck edges. We use it to lift a graph to a hypergraph whose hyperedges span the backbone, so that higher-order networks can route messages across it — and benchmark the idea in TopoBench."
-role: "Lead author of the lifting paper; contributor to TopoBench and to the ICML 2024 / 2025 Topological Deep Learning Challenges, with the Perelyn team."
-collaborators: ["Dominik Filipiak", "Max Schattauer", "Liliya Imasheva", "the TopoBench / TDL challenge community"]
+summary: "Message-passing networks lose information that has to travel far or through a bottleneck. We use Forman–Ricci curvature, an edge statistic that costs one pass over the edges, to split a graph into cluster edges and backbone edges, and lift both to hyperedges. On four graph-classification benchmarks the lifted data improved GCN and GAT in 6 of 8 cases and three hypergraph models in 10 of 12."
+stats:
+  - { value: "6 / 8", label: "GCN and GAT cases improved by lifting" }
+  - { value: "10 / 12", label: "hypergraph-model cases improved" }
+  - { value: "0.63 → 0.72", label: "UniGNN2 on NCI1, original vs lifted" }
+  - { value: "2nd", label: "best connectivity-based lifting, ICML TDL Challenge 2024" }
+findings:
+  - title: "Curvature separates clusters from backbone without training"
+    text: "For an unweighted graph the Forman–Ricci curvature of an edge is 4 − deg(u) − deg(v). In this edge-based form, strongly negative values mark edges inside dense regions, and values near zero mark long-range interactions, bottlenecks and boundaries."
+  - title: "A threshold on the curvature distribution defines the lifting"
+    text: "A hyperparameter θ, set directly or as a quantile of the empirical curvature distribution, splits the edges into two classes. Connected nodes of each class form one hyperedge, so a whole bottleneck path becomes a single hop."
+  - title: "Standard GNNs benefit from the lifted data"
+    text: "Averaged over precision, recall, AUROC and accuracy on NCI1, NCI109, PROTEINS and OGBG-Molhiv, GCN and GAT did better on the lifted datasets in 75 % of test cases (6 of 8)."
+  - title: "Hypergraph networks benefit too"
+    text: "EDGNN, AllSetTransformer and UniGNN2 already encode higher-order interactions, yet a preceding curvature lifting improved them in 80 % of test cases (10 of 12), for example EDGNN on PROTEINS from 0.67 to 0.73."
+  - title: "Available in TopoBench"
+    text: "An earlier version of the lifting is part of the TopoBench library. It entered as our submission to the ICML Topological Deep Learning Challenge 2024, where it placed 2nd for best connectivity-based lifting and 3rd for best lifting to the graph, hypergraph or combinatorial domain."
+role: "Lead and corresponding author. Developed the lifting with the Perelyn team and presented it at the HOOC workshop (RWTH Aachen, August 2025), the Helmholtz AI Conference 2025 and IOCMA 2026."
+collaborators: ["Dominik Filipiak (Perelyn; Adam Mickiewicz University, Poznań)", "Max Schattauer (Perelyn)", "Liliya Imasheva (Perelyn)", "Johannes Kuhn (Perelyn)"]
 links:
-  - label: "Paper · arXiv 2508.11390 (HOOC workshop, 2025)"
-    url: https://arxiv.org/abs/2508.11390
-  - label: "TopoBench · arXiv 2406.06642"
-    url: https://arxiv.org/abs/2406.06642
-  - label: "ICML TDL Challenge 2024 · arXiv 2409.05211"
-    url: https://arxiv.org/abs/2409.05211
-  - label: "TDL Challenge 2025 · PMLR 321"
-    url: https://proceedings.mlr.press/v321/
-  - label: "Code · TopoBench on GitHub"
-    url: https://github.com/geometric-intelligence/TopoBench
+  - { label: "Paper · HOOC Workshop 2025, arXiv 2508.11390", url: "https://arxiv.org/abs/2508.11390" }
+  - { label: "Code · TopoBench on GitHub", url: "https://github.com/geometric-intelligence/TopoBench" }
+  - { label: "TopoBench and the TDL challenges", url: "/projects/topobench/" }
 figures:
-  - src: /images/projects/forman-manifolds.png
-    alt: "Spherical, Euclidean and hyperbolic surfaces with geodesics."
-    caption: "Curvature in the continuous world: geodesics converge (K > 0), stay parallel (K = 0) or diverge (K < 0). On graphs, cliques behave like spheres and trees like hyperbolic space."
-  - src: /images/projects/forman-fig3.png
-    alt: "Figure 3 of the paper, showing the lifting with curvature values on each edge."
-    caption: "Lifting with θ = −1 on an unweighted graph: red hyperedges collect edges with Ric_F ≥ θ, blue ones those with Ric_F < θ."
+  - src: /images/projects/forman-ricci-lifting-oversquashing.png
+    alt: "A small tree-like graph shown at message-passing layers 0 to 3; red arrows show information flowing towards one node, which becomes a bottleneck."
+    caption: "Over-squashing. Information propagates one hop per layer. Node v_β is a bottleneck, and with three layers the features of v_j never reach v_i, which is four hops away (Fig. 1)."
+  - src: /images/projects/forman-ricci-lifting-curvature.png
+    alt: "A sphere, a flat grid and a saddle surface with geodesics drawn on them; below, a clique, a grid graph and a tree."
+    caption: "Curvature and its graph analogues. Geodesics converge on a sphere (K > 0), stay parallel in the plane (K = 0) and diverge on a saddle (K < 0); cliques, grids and trees are the discrete counterparts (Fig. 2)."
+  - src: /images/projects/forman-ricci-lifting-results.png
+    alt: "Table of scores for GCN, GAT, AllSetTransformer, EDGNN and UniGNN2 on NCI1, NCI109, OGBG-Molhiv and PROTEINS, each on the original and the curvature-lifted dataset."
+    caption: "Original versus lifted datasets (rows marked Ric_F) across graph and hypergraph architectures; the better of each pair is in bold (Table 1)."
 ---
 
 ## The problem
 
-Graph neural networks pass messages along edges. The receptive field of a node after *ℓ* layers is its *ℓ*-hop neighbourhood, and in many graphs that neighbourhood grows exponentially while the node's representation stays fixed-size. Information from far away is compressed through a few edges — a phenomenon known as **over-squashing** — and in practice GCNs and GATs fail at long-range dependencies.
+A message-passing network updates each node from its neighbours, layer by layer:
+
+$$
+\mathbf{x}_i^{(l)} = \varphi^{(l)}\Big(\mathbf{x}_i^{(l-1)},\ \bigoplus_{j \in \mathcal{N}(v_i)} \psi^{(l)}\big(\mathbf{x}_i^{(l-1)}, \mathbf{x}_j^{(l-1)}, \mathbf{e}_{i,j}\big)\Big)
+$$
+
+After $l$ layers a node sees its $l$-hop neighbourhood. That neighbourhood can grow exponentially while the node's representation stays the same size, so signals from distant nodes are compressed through few paths and lost. The effect is called over-squashing. It is measured by the Jacobian $\partial \mathbf{x}_i^{(l)} / \partial \mathbf{x}_j$, which is bounded by powers of the graph's normalised adjacency matrix: the structure of the graph itself decides how bad it gets.
 
 ## The metric
 
-Forman–Ricci curvature assigns a number to each edge from the degrees of its endpoints and the weights around them (for an unweighted graph the simplest form is 4 − deg(u) − deg(v)). Strongly negative curvature marks edges that are bridges between dense regions: the bottlenecks where squashing happens. Unlike Ollivier–Ricci curvature it needs no optimal transport, so it scales.
+Curvature describes how space bends locally, and it has discrete versions for graphs. We use Forman–Ricci curvature because it is purely edge-based and scales to large networks, where Ollivier–Ricci curvature needs optimal transport. For an edge $e$ between nodes $v_i, v_j$ with weights $\omega$:
+
+$$
+\mathrm{Ric}_F(e) = \omega(e)\left(\frac{\omega(v_i)}{\omega(e)} + \frac{\omega(v_j)}{\omega(e)} - \sum_{e_{v_i} \sim e,\ e_{v_j} \sim e}\left[\frac{\omega(v_i)}{\sqrt{\omega(e)\,\omega(e_{v_i})}} + \frac{\omega(v_j)}{\sqrt{\omega(e)\,\omega(e_{v_j})}}\right]\right)
+$$
+
+For an unweighted graph it reduces to $\mathrm{Ric}_F(u,v) = 4 - \deg(u) - \deg(v)$. Edges between high-degree nodes get strongly negative values; they sit where edges spread out in many directions. Edges with $\mathrm{Ric}_F(e) \approx 0$ are the long-range interactions, bottlenecks, interfaces and boundaries.
 
 ## The remedy
 
-Rather than rewiring the graph, we lift it. A threshold θ (chosen as a quantile of the curvature distribution) selects the backbone edges; connected runs of backbone edges become hyperedges of a hypergraph H, alongside the original edges. Hypergraph networks such as EDGNN, AllSetTransformer or UniGNN2 then pass messages along hyperedges that span whole bottleneck paths at once. On graph-classification benchmarks the lifted representation improved accuracy in roughly three quarters of the model/dataset pairs we tested.
+Curvature-guided rewiring adds edges around bottlenecks, but a graph can still only express pairwise relations. We lift instead. A threshold $\theta$, chosen directly or as a quantile of the empirical curvature distribution, separates two kinds of hyperedge: one built from edges with $\mathrm{Ric}_F(e) \geq \theta$ (the backbone that connects communities) and one from edges with $\mathrm{Ric}_F(e) < \theta$ (the clusters). Nodes joined by edges of the same class end up in the same hyperedge of $\mathcal{H} = (V, \mathcal{E}_\mathcal{H})$. Distant nodes along the backbone become direct neighbours in the hypergraph.
 
-An earlier version of the lifting is part of [TopoBench](https://github.com/geometric-intelligence/TopoBench), the community library for benchmarking topological deep learning that grew out of the ICML 2024 challenge — and which we helped build and extend through the 2025 challenge.
+## About the demo
 
-## Try it
-
-The interactive demo below computes Forman–Ricci curvature on a small two-community graph and lets you drag the threshold to see which edges would become hyperedges.
+The demo above computes the unweighted curvature on a small random graph with three communities. Drag θ to move edges between the two classes and see which groups of nodes the lifting would merge into hyperedges.

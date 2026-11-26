@@ -13,6 +13,16 @@ hero:
   caption: "Transcription factors called by iTAK, PlnTFDB and PlantTFDB in a reference genome (Zheng et al., Molecular Plant 2016)."
   fit: contain
 summary: "Transcription factors, transcriptional regulators and protein kinases are the three classes of protein that run a plant's regulatory programmes, yet their family annotations were inconsistent across databases. iTAK is a program — and a web resource — that identifies and classifies all three from a sequenced genome with consistent, curated family rules. With more than a thousand citations it has become a standard first step in plant regulatory genomics."
+stats:
+  - { value: "3", label: "classes: TFs, transcriptional regulators, kinases" }
+  - { value: "1,602", label: "TFs called by iTAK, PlnTFDB and PlantTFDB alike" }
+findings:
+  - title: "One consistent rule set"
+    text: "Family annotations for plant transcription factors and regulators disagreed between databases. iTAK consolidates required and forbidden domains into one curated rule set."
+  - title: "From genome to classified regulators"
+    text: "Given a sequenced genome, the program returns its transcription factors, transcriptional regulators and protein kinases, classified into families."
+  - title: "A standard first step"
+    text: "Regulatory-network inference starts from a list of candidate regulators; iTAK's annotations are what my ARSK1 and METACLUSTERplus analyses used."
 role: "Co-author; contributed data analysis and gene-family curation for the transcription-factor and regulator families."
 collaborators: ["Yi Zheng and Zhangjun Fei (Boyce Thompson Institute)", "Seung Y. Rhee (Carnegie Institution for Science)", "and co-authors"]
 links:

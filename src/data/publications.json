@@ -1,6 +1,58 @@
 [
   {
     "year": 2026,
+    "title": "Memory-Aware Software Engineering Agents: Architectures, Mechanisms, and Open Gaps",
+    "authors": "M. Banf, J. Kuhn, S. Garcarz, M. Becker",
+    "venue": "Workshop on Application of Artificial Intelligence for Software Engineering (AI4SE)",
+    "type": "workshop",
+    "topics": [
+      "ai-engineering",
+      "knowledge-graphs"
+    ],
+    "project": "memory-aware-se-agents",
+    "url": "https://publica.fraunhofer.de/entities/publication/3de395d3-5cf5-4140-b55b-d554c879559d"
+  },
+  {
+    "year": 2026,
+    "title": "Hyperbolic Embeddings for Competency Taxonomies: Hierarchy-Preserving Retrieval on a Real-World Skill Graph",
+    "authors": "M. Banf, J. Kuhn",
+    "venue": "FGWM 2026, Workshop of the GI Special Interest Group on Knowledge Management, Bremen · CEUR Workshop Proceedings",
+    "type": "workshop",
+    "topics": [
+      "knowledge-graphs",
+      "geometric-dl"
+    ],
+    "project": "hyperbolic-skills",
+    "url": ""
+  },
+  {
+    "year": 2026,
+    "title": "Graph-Structured Memory for Cognitive Agents: From Knowledge Graphs to Non-Euclidean Geometry",
+    "authors": "M. Banf, J. Kuhn, S. Garcarz, L. Imasheva, D. Filipiak, M. Stiller, C. Mader, G. Kalek, M. Schattauer, A. Steuer, G. Luczyna, K. Gärtner, E. Rasenecker, M. Becker, S. Fetz",
+    "venue": "FGWM 2026, Bremen · CEUR Workshop Proceedings",
+    "type": "workshop",
+    "topics": [
+      "knowledge-graphs",
+      "geometric-dl"
+    ],
+    "project": "graph-memory-agents",
+    "url": ""
+  },
+  {
+    "year": 2026,
+    "title": "From Documentation to Knowledge Vessels: Agentic AI for Tacit Knowledge Preservation in Manufacturing",
+    "authors": "M. Banf, J. Kuhn, E. Rasenecker, D. Filipiak, M. Becker, S. Fetz",
+    "venue": "FGWM 2026, Bremen · CEUR Workshop Proceedings",
+    "type": "workshop",
+    "topics": [
+      "knowledge-graphs",
+      "manufacturing-ml"
+    ],
+    "project": "tacit-knowledge",
+    "url": ""
+  },
+  {
+    "year": 2026,
     "title": "Proceedings of the Second Workshop on AI in Production",
     "authors": "A. Alsheikh, A. Fischer, M. Banf, J. Kuhn, L. Fichtel, D. Seuß, A. Marchl et al. (eds.)",
     "venue": "Otto-Friedrich-Universität Bamberg",
@@ -13,14 +65,52 @@
   },
   {
     "year": 2026,
-    "title": "Memory-Aware Software Engineering Agents: Architectures, Mechanisms, and Open Gaps",
-    "authors": "M. Banf, S. Garcarz, J. Kuhn, M. Becker",
-    "venue": "Workshop on Application of AI for Software Engineering",
-    "type": "workshop",
+    "title": "Curvature-guided Graph-to-Hypergraph Structural Lifting Alleviates Over-Squashing in Graph Learning",
+    "authors": "M. Banf",
+    "venue": "IOCMA 2026, 2nd International Online Conference on Mathematics and Applications, 10–12 June 2026",
+    "type": "poster",
     "topics": [
-      "knowledge-graphs"
+      "geometric-dl"
     ],
-    "project": "graphrag",
+    "project": "forman-ricci-lifting",
+    "url": ""
+  },
+  {
+    "year": 2026,
+    "title": "Coordinating Growth and Chemical Defense in Plants: Transcriptional Control of Metabolic Networks",
+    "authors": "K. Zhao, M. Banf, D. Hoffmann, J. Gantz, K. Markel, O. MacDonald, D. Ginzburg, E. Lazarus, P. M. Shih, S. Y. Rhee",
+    "venue": "Manuscript in preparation",
+    "type": "in preparation",
+    "topics": [
+      "gene-regulation",
+      "plant-metabolism"
+    ],
+    "project": "merit",
+    "url": ""
+  },
+  {
+    "year": 2026,
+    "title": "Trimodal contrastive embedding reveals condition-aware transcription factor regulatory programs",
+    "authors": "M. Banf, T. Hartwig",
+    "venue": "Manuscript in preparation",
+    "type": "in preparation",
+    "topics": [
+      "gene-regulation"
+    ],
+    "project": "trident",
+    "url": ""
+  },
+  {
+    "year": 2026,
+    "title": "PLANTED: A chromatin-informed platform for predicting, designing, and prioritizing tissue-specific gene editing targets across plant species",
+    "authors": "M. Banf, T. Hartwig",
+    "venue": "Manuscript in preparation",
+    "type": "in preparation",
+    "topics": [
+      "genomic-fm",
+      "gene-regulation"
+    ],
+    "project": "planted",
     "url": ""
   },
   {
@@ -38,23 +128,35 @@
   },
   {
     "year": 2025,
+    "title": "Topological Deep Learning Challenge 2025: Expanding the Data Landscape",
+    "authors": "G. Bernárdez, L. Telyatnikov, M. Papillon, M. Montagna, R. Theiler, … , M. Banf, …",
+    "venue": "Proc. 1st Conference on Topology, Algebra, and Geometry in Data Science (TAG-DS 2025) · PMLR 321, 4–14",
+    "type": "journal",
+    "topics": [
+      "geometric-dl"
+    ],
+    "project": "topobench",
+    "url": ""
+  },
+  {
+    "year": 2025,
     "title": "Model Context Protocol in Manufacturing: A Comprehensive Framework for AI-Driven Industry 4.0?",
     "authors": "M. Banf, J. Kuhn",
-    "venue": "Workshop on AI in Production",
+    "venue": "Workshop AI in Production at KI 2025, Potsdam (16 Sep 2025)",
     "type": "workshop",
     "topics": [
       "manufacturing-ml",
       "knowledge-graphs"
     ],
-    "project": null,
+    "project": "tacit-knowledge",
     "url": ""
   },
   {
     "year": 2025,
     "title": "A Remedy for Over-Squashing in Graph Learning via Forman-Ricci Curvature based Graph-to-Hypergraph Structural Lifting",
     "authors": "M. Banf, D. Filipiak, M. Schattauer, L. Imasheva",
-    "venue": "HOOC Workshop, KWTH Aachen · arXiv:2508.11390",
-    "type": "preprint",
+    "venue": "HOOC Workshop (Higher Order Opportunities and Challenges), RWTH Aachen, 11 Aug 2025 · arXiv:2508.11390",
+    "type": "workshop",
     "topics": [
       "geometric-dl"
     ],
@@ -65,24 +167,36 @@
     "year": 2025,
     "title": "Tripartite-GraphRAG via Plugin Ontologies",
     "authors": "M. Banf, J. Kuhn",
-    "venue": "arXiv:2504.19667",
-    "type": "preprint",
+    "venue": "Workshop SIG Knowledge Management (FGWM) at KI 2025, Potsdam · arXiv:2504.19667",
+    "type": "workshop",
     "topics": [
       "knowledge-graphs"
     ],
-    "project": "graphrag",
+    "project": "tripartite-graphrag",
     "url": "https://arxiv.org/abs/2504.19667"
   },
   {
     "year": 2025,
-    "title": "Topological Deep Learning Challenge 2025: Expanding the Data Landscape",
-    "authors": "G. Bernárdez, L. Telyatnikov, M. Papillon, M. Montagna, R. Theiler, … , M. Banf, …",
-    "venue": "Proceedings of Machine Learning Research 321, 4–14",
-    "type": "journal",
+    "title": "A Topological Remedy for Over-Squashing in Graph Learning via Forman-Ricci Curvature based Graph-to-Hypergraph Structural Lifting",
+    "authors": "M. Banf, D. Filipiak, M. Schattauer, L. Imasheva, J. Kuhn",
+    "venue": "Helmholtz AI Conference 2025",
+    "type": "poster",
     "topics": [
       "geometric-dl"
     ],
     "project": "forman-ricci-lifting",
+    "url": ""
+  },
+  {
+    "year": 2025,
+    "title": "Building Evolving AI Agents Via Dynamic Memory Representations Using Temporal Knowledge Graphs",
+    "authors": "M. Banf",
+    "venue": "NODES 25, Neo4j developer conference, 6 Nov 2025",
+    "type": "talk",
+    "topics": [
+      "knowledge-graphs"
+    ],
+    "project": "graph-memory-agents",
     "url": ""
   },
   {
@@ -94,7 +208,7 @@
     "topics": [
       "geometric-dl"
     ],
-    "project": "forman-ricci-lifting",
+    "project": "topobench",
     "url": "https://arxiv.org/abs/2409.05211"
   },
   {
@@ -106,7 +220,7 @@
     "topics": [
       "geometric-dl"
     ],
-    "project": "forman-ricci-lifting",
+    "project": "topobench",
     "url": "https://arxiv.org/abs/2406.06642"
   },
   {
@@ -161,6 +275,18 @@
   },
   {
     "year": 2022,
+    "title": "Supervising the supervisor – model monitoring in production using deep feature embeddings with applications to workpiece inspection",
+    "authors": "M. Banf, G. Steinhagen",
+    "venue": "Proc. 8th World Congress on Electrical Engineering and Computer Systems and Science (EECSS'22), Prague, Paper MVML 104",
+    "type": "conference",
+    "topics": [
+      "manufacturing-ml"
+    ],
+    "project": "model-monitoring",
+    "url": ""
+  },
+  {
+    "year": 2022,
     "title": "METACLUSTERplus — an R package for probabilistic inference and visualization of context-specific transcriptional regulation of biosynthetic gene clusters",
     "authors": "M. Banf",
     "venue": "bioRxiv 2022.04.11.487835",
@@ -181,19 +307,19 @@
     "topics": [
       "manufacturing-ml"
     ],
-    "project": "manufacturing-ml",
+    "project": "tool-wear",
     "url": "https://arxiv.org/abs/2202.03068"
   },
   {
     "year": 2022,
     "title": "Who supervises the supervisor? Model monitoring in production using deep feature embeddings with applications to workpiece inspection",
     "authors": "M. Banf, G. Steinhagen",
-    "venue": "arXiv:2201.06599 · also: Proc. 8th World Congress on Electrical Engineering and Computer Systems and Science (2022)",
+    "venue": "arXiv:2201.06599",
     "type": "preprint",
     "topics": [
       "manufacturing-ml"
     ],
-    "project": "manufacturing-ml",
+    "project": "model-monitoring",
     "url": "https://arxiv.org/abs/2201.06599"
   },
   {
@@ -225,12 +351,12 @@
     "year": 2021,
     "title": "Flexible On-Premises Datenanalyse für KMU",
     "authors": "G. Steinhagen, M. Banf",
-    "venue": "VDI Wissensforum: Automation, 637–648",
+    "venue": "VDI-Berichte 2392 (Automation 2021), 637–648",
     "type": "conference",
     "topics": [
       "manufacturing-ml"
     ],
-    "project": "manufacturing-ml",
+    "project": "fabforce-iss",
     "url": ""
   },
   {
@@ -260,16 +386,6 @@
   },
   {
     "year": 2019,
-    "title": "Learning Theory and Support Vector Machines — a primer",
-    "authors": "M. Banf",
-    "venue": "arXiv:1902.04622",
-    "type": "preprint",
-    "topics": [],
-    "project": null,
-    "url": "https://arxiv.org/abs/1902.04622"
-  },
-  {
-    "year": 2019,
     "title": "Deciphering the Regulatory Code of Metabolism in Arabidopsis thaliana",
     "authors": "K. Zhao, M. Banf, P. Schläpfer, S. Y. Rhee",
     "venue": "Plant and Animal Genome XXVII Conference",
@@ -280,6 +396,28 @@
     ],
     "project": "metacluster",
     "url": ""
+  },
+  {
+    "year": 2019,
+    "title": "Learning Theory and Support Vector Machines — a primer",
+    "authors": "M. Banf",
+    "venue": "arXiv:1902.04622",
+    "type": "preprint",
+    "topics": [],
+    "project": null,
+    "url": "https://arxiv.org/abs/1902.04622"
+  },
+  {
+    "year": 2018,
+    "title": "Genomic diversity of a nectar yeast clusters into metabolically, but not geographically, distinct lineages",
+    "authors": "M. K. Dhami, T. Hartwig, A. D. Letten, M. Banf, T. Fukami",
+    "venue": "Molecular Ecology 27(8), 2067–2076",
+    "type": "journal",
+    "topics": [
+      "plant-metabolism"
+    ],
+    "project": "nectar-yeast",
+    "url": "https://doi.org/10.1111/mec.14535"
   },
   {
     "year": 2018,
@@ -293,18 +431,6 @@
     ],
     "project": "dream-modules",
     "url": ""
-  },
-  {
-    "year": 2018,
-    "title": "Genomic diversity of a nectar yeast clusters into metabolically, but not geographically, distinct lineages",
-    "authors": "M. K. Dhami, T. Hartwig, A. D. Letten, M. Banf, T. Fukami",
-    "venue": "Molecular Ecology 27(8), 2067–2076",
-    "type": "journal",
-    "topics": [
-      "plant-metabolism"
-    ],
-    "project": "nectar-yeast",
-    "url": "https://doi.org/10.1111/mec.14535"
   },
   {
     "year": 2018,
@@ -375,7 +501,7 @@
     "topics": [
       "vision-assistive"
     ],
-    "project": "sonification",
+    "project": "picturesensation",
     "url": "https://doi.org/10.1177/2055668316674582"
   },
   {
@@ -392,26 +518,14 @@
   },
   {
     "year": 2013,
-    "title": "Making the Visual World Audible: Auditory Image Understanding for the Visually Impaired Based on a Modular Computer Vision Sonification Model",
-    "authors": "M. Banf",
-    "venue": "Doctoral thesis, University of Siegen · Shaker Verlag",
-    "type": "thesis",
-    "topics": [
-      "vision-assistive"
-    ],
-    "project": "sonification",
-    "url": ""
-  },
-  {
-    "year": 2013,
     "title": "Man made structure detection and verification of object recognition in images for the visually impaired",
     "authors": "M. Banf, V. Blanz",
-    "venue": "Proc. 6th International Conference on Computer Vision / Computer Graphics Collaboration Techniques and Applications (MIRAGE)",
+    "venue": "MIRAGE 2013, 6th International Conference on Computer Vision / Computer Graphics Collaboration Techniques and Applications, Berlin",
     "type": "conference",
     "topics": [
       "vision-assistive"
     ],
-    "project": "sonification",
+    "project": "dual-support-vector-fields",
     "url": ""
   },
   {
@@ -427,10 +541,22 @@
     "url": "https://doi.org/10.1145/2459236.2459264"
   },
   {
+    "year": 2013,
+    "title": "Making the Visual World Audible: Auditory Image Understanding for the Visually Impaired Based on a Modular Computer Vision Sonification Model",
+    "authors": "M. Banf",
+    "venue": "Doctoral thesis, University of Siegen · Shaker Verlag",
+    "type": "thesis",
+    "topics": [
+      "vision-assistive"
+    ],
+    "project": "sonification",
+    "url": ""
+  },
+  {
     "year": 2012,
     "title": "A modular computer vision sonification model for the visually impaired",
     "authors": "M. Banf, V. Blanz",
-    "venue": "International Conference on Auditory Display (ICAD), Georgia Institute of Technology",
+    "venue": "18th International Conference on Auditory Display (ICAD 2012), Atlanta",
     "type": "conference",
     "topics": [
       "vision-assistive"
@@ -447,7 +573,7 @@
     "topics": [
       "vision-assistive"
     ],
-    "project": null,
+    "project": "procedural-cities",
     "url": ""
   },
   {
@@ -459,7 +585,7 @@
     "topics": [
       "vision-assistive"
     ],
-    "project": null,
+    "project": "eye-movements",
     "url": "https://doi.org/10.1111/j.1467-8659.2009.01406.x"
   }
 ]

@@ -6,82 +6,169 @@ import eras from '../data/eras.json';
 import topics from '../data/topics.json';
 import profile from '../data/profile.json';
 import publications from '../data/publications.json';
+import funding from '../data/funding.json';
+import affiliations from '../data/affiliations.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const bySlug = Object.fromEntries(projects.map((p) => [p.id, p]));
 
-// Timeline: newest era first; projects within an era by order.
+// Timeline: newest era first; within an era, ongoing and most recent work first.
 const erasDesc = [...eras].sort((a, b) => (b.end ?? 9999) - (a.end ?? 9999) || b.start - a.start);
-const byEra = (id: string) => projects.filter((p) => p.data.era === id).sort((a, b) => (b.data.end ?? 9999) - (a.data.end ?? 9999));
-const byTopic = (id: string) => projects.filter((p) => p.data.topics.includes(id));
-const pubCount = (id: string) => publications.filter((p) => p.topics.includes(id)).length;
+const byEra = (id: string) =>
+  projects
+    .filter((p) => p.data.era === id)
+    .sort((a, b) => (b.data.end ?? 9999) - (a.data.end ?? 9999) || b.data.start - a.data.start || a.data.order - b.data.order);
+const byTopic = (id: string) =>
+  projects
+    .filter((p) => p.data.topics.includes(id))
+    .sort((a, b) => (b.data.end ?? 9999) - (a.data.end ?? 9999) || b.data.start - a.data.start || a.data.order - b.data.order);
 const yearSpan = (e: (typeof eras)[number]) => `${e.start} – ${e.end ?? 'now'}`;
+
+const firstYear = Math.min(...publications.map((p) => p.year));
+const papers = publications.filter((p) => !['poster', 'talk', 'in preparation', 'proceedings'].includes(p.type)).length;
+const heroStats = [
+  { value: String(papers), label: 'Papers and preprints' },
+  { value: String(projects.length), label: 'Projects on this site' },
+  { value: String(topics.length), label: 'Research topics' },
+  { value: String(funding.grants.length), label: 'Funded research programmes' },
+  { value: String(firstYear), label: 'First publication' },
+];
 ---
-<Base>
-  <section class="wrap hero">
-    <div>
-      <h1>{profile.name}</h1>
-      <p class="lede">{profile.tagline}</p>
-      <p class="intro">{profile.intro}</p>
-      <div class="links">
-        <a href={profile.links.scholar} target="_blank" rel="me noopener">Google Scholar</a>
-        <a href={profile.links.github} target="_blank" rel="me noopener">GitHub</a>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        <a href={`${base}/publications/`}>All publications →</a>
+<Base section="work">
+  <div class="wrap">
+    <section class="hero fade">
+      <div>
+        <div class="who">
+          <span class="name">{profile.nameFull}</span>
+          <span class="eyebrow">AI · graphs · life sciences</span>
+        </div>
+        <h1><span>{profile.headline[0]}</span> <em>{profile.headline[1]}</em> <em>{profile.headline[2]}</em></h1>
+        <p class="lead">{profile.bio}</p>
+        <div class="cta">
+          <a class="btn" href="#work">See the work</a>
+          <a class="btn sec" href={`${base}/publications/`}>Publications</a>
+        </div>
+        <div class="contact">
+          <a href={profile.links.scholar} target="_blank" rel="me noopener">Google Scholar</a>
+          <a href={profile.links.github} target="_blank" rel="me noopener">GitHub</a>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </div>
       </div>
-    </div>
-    <div class="portrait placeholder" aria-hidden="true">MB</div>
-  </section>
+      <figure class="portrait">
+        <img src={`${base}${profile.portrait}`} alt={`Portrait of ${profile.name}`} width="384" height="384" />
+        <figcaption class="eyebrow">{profile.location}</figcaption>
+      </figure>
+    </section>
 
-  <div class="switch-bar" id="work">
-    <div class="wrap">
-      <div class="segmented" role="group" aria-label="Choose how to browse">
-        <button type="button" data-view="timeline" aria-pressed="true">By time</button>
-        <button type="button" data-view="topics" aria-pressed="false">By topic</button>
+    <section class="tight">
+      <div class="stats">
+        {heroStats.map((s) => <div class="stat"><div class="big">{s.value}</div><span class="eyebrow">{s.label}</span></div>)}
       </div>
-      <span class="view-hint" data-hint-for="timeline">Research and industry work in the order it happened.</span>
-      <span class="view-hint" data-hint-for="topics" hidden>The same work, grouped by what it is about.</span>
-    </div>
+    </section>
+
+    <section class="tight">
+      <span class="eyebrow">Where the work was done</span>
+      <div class="logos" style="margin-top:18px">
+        {affiliations.map((a) => (
+          <a class="logo" href={`#era-${a.era}`} data-era-link={a.era}>
+            <div class="mark">
+              {a.logo && !a.word && <img src={`${base}${a.logo}`} alt={a.name} loading="lazy" />}
+              {a.logo && a.word && <><img src={`${base}${a.logo}`} alt="" loading="lazy" style="max-height:38px;margin-right:10px" /><span class="word">{a.word}</span></>}
+              {!a.logo && <span class:list={['word', { long: (a.word ?? '').length > 12 }]}>{a.word}</span>}
+            </div>
+            <div class="what">{a.what}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="work">
+      <span class="eyebrow">The work</span>
+      <h2 style="margin-top:14px;max-width:20ch">Follow it through time, <em>or by what it is about.</em></h2>
+      <div class="switch">
+        <div class="seg" role="group" aria-label="Choose how to browse the work">
+          <button type="button" data-view="timeline" aria-pressed="true">By time</button>
+          <button type="button" data-view="topics" aria-pressed="false">By topic</button>
+        </div>
+        <span class="label" data-hint-for="timeline">{eras.length} periods, newest first · {projects.length} projects</span>
+        <span class="label" data-hint-for="topics" hidden>{topics.length} topics · a project can sit in more than one</span>
+      </div>
+
+      <div class="view is-active" id="timeline" data-view-panel="timeline">
+        {erasDesc.map((era) => (
+          <article class="era" id={`era-${era.id}`}>
+            <div class="when">
+              <span class="yrs">{yearSpan(era)}</span>
+              <span class="eyebrow">{era.kind}</span>
+            </div>
+            <div>
+              <div class="head">
+                <h3>{era.title}</h3>
+                <span class="place">{era.place}</span>
+                <p>{era.blurb}</p>
+              </div>
+              <div class="cards">{byEra(era.id).map((p) => <ProjectCard project={p} />)}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="view" id="topics" data-view-panel="topics">
+        <nav class="chips topicnav" aria-label="Jump to a topic">
+          {topics.map((t) => (
+            <a class="chip" href={`#topic-${t.id}`} style={`--chip:${t.color}`}><span class="dot"></span>{t.short}<span class="n">{byTopic(t.id).length}</span></a>
+          ))}
+        </nav>
+        {topics.map((t) => (
+          <article class="topic" id={`topic-${t.id}`} style={`--chip:${t.color}`}>
+            <div class="head">
+              <h3><span class="sw"></span>{t.title}</h3>
+              <p class="quiet">{t.blurb}</p>
+            </div>
+            <div class="cards">{byTopic(t.id).map((p) => <ProjectCard project={p} />)}</div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="funding">
+      <span class="eyebrow">Funding</span>
+      <h2 style="margin-top:14px;max-width:22ch">Research that was proposed, reviewed <em>and funded.</em></h2>
+      <p class="lead" style="margin-top:20px">Three research and development projects at Perelyn that I conceived and wrote were certified under the German Research Allowance Act. Before that, a Feodor Lynen fellowship of the Humboldt Foundation took me to Stanford, where I also contributed to a National Science Foundation award.</p>
+      {[{ key: 'Perelyn', label: 'At Perelyn · German Research Allowance, certified by the BSFZ', cls: 'three' }, { key: 'Carnegie', label: 'At Carnegie Science, Stanford', cls: '' }].map((grp) => (
+        <div class="grantgroup">
+          <span class="eyebrow">{grp.label}</span>
+          <div class:list={['grants', grp.cls]}>
+            {funding.grants.filter((g) => g.where.startsWith(grp.key)).map((g) => (
+              <div class="grant">
+                <div class="top">
+                  <div>
+                    <span class="eyebrow">{g.funder}</span>
+                    <h4 style="margin-top:8px">{g.title}</h4>
+                  </div>
+                  {g.logo && <img src={`${base}${g.logo}`} alt="BSFZ seal: certified research and development" />}
+                </div>
+                <p>{g.text}</p>
+                <div class="foot">
+                  <span>{g.body}</span>
+                  <span>{g.years}</span>
+                  <span>{g.role}</span>
+                  {g.projects.filter((s) => bySlug[s]).map((s) => <a href={`${base}/projects/${s}/`}>{bySlug[s].data.title.split(' — ')[0]}</a>)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+      <span class="eyebrow" style="display:block;margin-top:48px">Where the recent work was presented</span>
+      <div class="venues" style="margin-top:16px">
+        {funding.venues.map((v) => (
+          <div class="venue"><img src={`${base}${v.logo}`} alt={v.alt} /><span>{v.text}</span></div>
+        ))}
+      </div>
+    </section>
   </div>
-
-  <section class="wrap view is-active" id="timeline" data-view-panel="timeline">
-    <div class="timeline">
-      {erasDesc.map((era) => (
-        <article class={`era ${era.kind}`} id={`era-${era.id}`}>
-          <header class="era-head">
-            <div class="era-years">{yearSpan(era)}<span class="era-kind">{era.kind}</span></div>
-            <h2 class="era-title">{era.title}</h2>
-            <div class="era-place">{era.place}</div>
-            <p class="era-blurb">{era.blurb}</p>
-          </header>
-          {byEra(era.id).length > 0 ? (
-            <div class="cards">{byEra(era.id).map((p) => <ProjectCard project={p} />)}</div>
-          ) : (
-            <p class="faint small">Project pages for this period are still being written — see <a href={`${base}/publications/`}>publications</a>.</p>
-          )}
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="wrap view" id="topics" data-view-panel="topics">
-    <nav class="chips topic-nav" aria-label="Jump to topic">
-      {topics.map((t) => (
-        <a class="chip" href={`#topic-${t.id}`} style={`--chip:${t.color}`}><span class="dot"></span>{t.short}<span class="faint">{byTopic(t.id).length || pubCount(t.id)}</span></a>
-      ))}
-    </nav>
-    {topics.map((t) => (
-      <section class="topic-section" id={`topic-${t.id}`} style={`--chip:${t.color}`}>
-        <div class="topic-head"><span class="swatch"></span><h2>{t.title}</h2></div>
-        <p class="topic-blurb">{t.blurb}</p>
-        {byTopic(t.id).length > 0 ? (
-          <div class="cards">{byTopic(t.id).map((p) => <ProjectCard project={p} />)}</div>
-        ) : (
-          <p class="faint small">{pubCount(t.id)} publications on this topic — <a href={`${base}/publications/#${t.id}`}>see the list</a>.</p>
-        )}
-      </section>
-    ))}
-  </section>
 
   <script>
     const buttons = document.querySelectorAll<HTMLButtonElement>('[data-view]');
@@ -95,19 +182,32 @@ const yearSpan = (e: (typeof eras)[number]) => `${e.start} – ${e.end ?? 'now'}
       if (push) history.replaceState(null, '', `#${view}`);
     }
     buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.view!)));
-    function fromHash() {
-      const h = location.hash.replace('#', '');
-      if (h === 'timeline' || h === 'topics') return h;
-      if (h.startsWith('topic-')) return 'topics';
-      if (h.startsWith('era-')) return 'timeline';
+    function viewFor(hash: string) {
+      const h = hash.replace('#', '');
+      if (h === 'timeline' || h.startsWith('era-')) return 'timeline';
+      if (h === 'topics' || h.startsWith('topic-')) return 'topics';
       return null;
     }
-    let initial = fromHash();
-    if (!initial) { try { initial = localStorage.getItem('view'); } catch (e) {} }
-    show(initial === 'topics' ? 'topics' : 'timeline', false);
-    if (location.hash.startsWith('#topic-') || location.hash.startsWith('#era-')) {
-      requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView());
+    function go(hash: string) {
+      const v = viewFor(hash);
+      if (!v) return;
+      show(v, false);
+      const id = hash.replace('#', '');
+      const target = id === 'timeline' || id === 'topics' ? document.getElementById('work') : document.getElementById(id);
+      requestAnimationFrame(() => target?.scrollIntoView());
     }
-    window.addEventListener('hashchange', () => { const v = fromHash(); if (v) show(v, false); });
+    let stored: string | null = null;
+    try { stored = localStorage.getItem('view'); } catch (e) {}
+    if (viewFor(location.hash)) go(location.hash);
+    else show(stored === 'topics' ? 'topics' : 'timeline', false);
+    window.addEventListener('hashchange', () => go(location.hash));
+    // In-page links to an era or topic must switch the view before scrolling.
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#era-"], a[href^="#topic-"], a[href="#topics"], a[href="#timeline"]');
+      if (!a) return;
+      e.preventDefault();
+      history.pushState(null, '', a.getAttribute('href')!);
+      go(a.getAttribute('href')!);
+    });
   </script>
 </Base>

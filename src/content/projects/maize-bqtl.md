@@ -14,6 +14,19 @@ hero:
   fit: contain
 thumb: /images/projects/maize-bqtl-thumb.png
 summary: "Across a pan-genome of 25 maize hybrids under well-watered and drought conditions, we quantified haplotype-specific transcription-factor footprints and mapped over 200,000 binding QTL — variants, genetic or epigenetic, linked to cis-element occupancy. bQTL coincide with known causal loci, agree with ChIP-seq, and capture the majority of heritable variation for about 72% of 143 phenotypes."
+stats:
+  - { value: "25", label: "maize hybrids, two conditions" }
+  - { value: ">200,000", label: "binding QTL mapped" }
+  - { value: "~72%", label: "of 143 traits where bQTL explain most heritable variation" }
+findings:
+  - title: "Hybrids isolate the cis effect"
+    text: "In an F1 hybrid both parental haplotypes share one nucleus, so a difference in occupancy between the two alleles is a cis effect by construction. Trans factors and environment cancel out."
+  - title: "From one factor to a pan-cistrome"
+    text: "MOA-seq footprints all occupied cis-elements at once. Across B73 crossed to the NAM founders, under well-watered and drought conditions, it yields more than 200,000 binding QTL, genetic, epigenetic or both."
+  - title: "bQTL land on known causal loci"
+    text: "They coincide with vgt1, ZmTRE1 and the MITE transposon near ZmNAC111, their allelic bias is shared with the inbred parents and it matches ChIP-seq."
+  - title: "Binding variation explains most heritability"
+    text: "Partitioning genetic variance across the genome shows that bQTL regions capture the majority of heritable trait variation for about 72% of 143 phenotypes."
 role: "Computational analysis: allele-specific binding statistics, bQTL calling and the modelling that connects binding variation to traits; co-author on both papers."
 collaborators: ["Thomas Hartwig (HHU Düsseldorf / MPIPZ)", "Julia Engelhorn", "Zhi-Yong Wang (Carnegie)", "Jeffrey Ross-Ibarra (UC Davis)", "and the full author lists"]
 links:
@@ -23,6 +36,8 @@ links:
     url: https://doi.org/10.1186/s13059-023-02909-w
   - label: "Preprint · bioRxiv 2023"
     url: https://doi.org/10.1101/2023.08.08.551183
+  - label: "Code · HaschSeq on GitHub"
+    url: https://github.com/mbanf/HaschSeq
 figures:
   - src: /images/projects/maize-bqtl-fig1.png
     alt: "Figure 1 of the Nature Genetics paper: haplotype-specific MOA-seq schematic, allelic bias scatter and pie charts of bQTL classes."

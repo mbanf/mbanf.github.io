@@ -13,6 +13,13 @@ hero:
   caption: "The miP3 search: find small proteins that share a protein-interaction domain with a transcription factor but lack its DNA-binding domain (de Klein et al., Int. J. Genomics 2015, Fig. 1)."
   fit: contain
 summary: "microProteins are truncated transcription factors: they keep the domain that lets them join a transcription-factor complex but lack the DNA-binding domain, so they act as dominant-negative regulators. A handful were known; how common they are was not. miP3 is a Python program that predicts microProteins and their target transcription factors from any sequenced genome."
+findings:
+  - title: "Transcription factors without the DNA-binding part"
+    text: "A microProtein keeps the domain that lets it join a transcription-factor complex but lacks the DNA-binding domain, so it sequesters its partners."
+  - title: "A search any genome can run"
+    text: "Start from the transcription factors, find small proteins that share a protein-interaction domain with them, require that they lack a DNA-binding domain, and filter out fragments of unrelated families."
+  - title: "Beyond microProteins"
+    text: "The same logic finds other classes of truncated proteins that act by interference."
 role: "Co-author; contributed to the algorithm design and the computational analysis of the Arabidopsis predictions."
 collaborators: ["Niek de Klein", "Enrico Magnani (INRA Versailles)", "Seung Y. Rhee (Carnegie Institution for Science)"]
 links:

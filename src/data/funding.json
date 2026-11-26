@@ -1,0 +1,100 @@
+{
+  "grants": [
+    {
+      "id": "bsfz-2025-tripartite",
+      "funder": "German Research Allowance (Forschungszulage)",
+      "body": "Certified by the BSFZ, January 2026",
+      "where": "Perelyn",
+      "years": "2025 –",
+      "title": "A tripartite knowledge graph with topological lifting for concept-anchored answers to domain questions",
+      "text": "Retrieval pipelines cut long documents into chunks and compare vectors, which breaks chains of reasoning across chapters, documents and tables. The project models knowledge as a tripartite graph of text segments, ontology concepts and case entities, assembles evidence along justified paths before the prompt, and makes long-range dependencies explicit through Forman–Ricci based graph-to-hypergraph lifting.",
+      "role": "Conceived and written by me",
+      "logo": "/images/logos/bsfz-2026.png",
+      "projects": [
+        "tripartite-graphrag",
+        "forman-ricci-lifting"
+      ]
+    },
+    {
+      "id": "bsfz-2026-competency-graph",
+      "funder": "German Research Allowance (Forschungszulage)",
+      "body": "Certified by the BSFZ, September 2026",
+      "where": "Perelyn",
+      "years": "2026 –",
+      "title": "A graph-based competency representation with structure-preserving retrieval and evidence-based scoring",
+      "text": "Vector retrieval loses the parent–child structure of a competency taxonomy, so profiles land in the wrong place. The project builds a competency graph with explicit evidence nodes and transfer edges, measures how well graph embeddings preserve hierarchy as the taxonomy grows, and binds language-model assessments to observable behavioural anchors.",
+      "role": "Conceived and written by me",
+      "logo": "/images/logos/bsfz-2026.png",
+      "projects": [
+        "hyperbolic-skills"
+      ]
+    },
+    {
+      "id": "bsfz-2026-noneuclidean",
+      "funder": "German Research Allowance (Forschungszulage)",
+      "body": "Certified by the BSFZ, September 2026",
+      "where": "Perelyn",
+      "years": "2026 –",
+      "title": "Non-Euclidean competency geometry: product-manifold embeddings and calibrated language-model scoring",
+      "text": "The follow-on project develops an embedding that combines hyperbolic and Euclidean geometry, so that the hierarchies and relations of a competency graph are represented without distortion as it scales to more than 10,000 nodes, and calibrates the language-model scores attached to it. It trains hyperbolic graph convolutional networks with Riemannian optimisation on the product manifold.",
+      "role": "Conceived and written by me",
+      "logo": "/images/logos/bsfz-2026.png",
+      "projects": [
+        "hyperbolic-skills",
+        "graph-memory-agents"
+      ]
+    },
+    {
+      "id": "humboldt-lynen",
+      "funder": "Alexander von Humboldt Foundation",
+      "body": "Feodor Lynen Research Fellowship",
+      "where": "Carnegie Institution for Science, Stanford",
+      "years": "2015 – 2017",
+      "title": "Systematic discovery of transcription factors that regulate the Arabidopsis metabolic network",
+      "text": "A postdoctoral fellowship for a semi-supervised framework that integrates complementary datasets to infer the transcriptional regulators of plant metabolic pathways, with experimental testing of the predictions feeding back into the model.",
+      "role": "Fellow and author of the research plan",
+      "logo": "",
+      "projects": [
+        "grace",
+        "merit"
+      ]
+    },
+    {
+      "id": "nsf-tools-pgr",
+      "funder": "US National Science Foundation",
+      "body": "Plant Genome Research Program · TOOLS-PGR, IOS-1546838, 2016",
+      "where": "Carnegie Institution for Science, Stanford · PI Seung Y. Rhee",
+      "years": "2016 –",
+      "title": "Computational infrastructure for high-throughput, high-quality annotation of compartmentalized metabolic networks in plant genomes",
+      "text": "The grant behind the next generation of the Plant Metabolic Network: better enzyme-function prediction, new algorithms for transporters and the subcellular location of reactions, and a pipeline researchers can run on their own genomes.",
+      "role": "Contributed to the proposal",
+      "logo": "",
+      "projects": [
+        "pmn",
+        "metacluster"
+      ]
+    }
+  ],
+  "venues": [
+    {
+      "logo": "/images/logos/icml-2024.png",
+      "alt": "ICML 2024",
+      "text": "Topological Deep Learning Challenge, ICML 2024"
+    },
+    {
+      "logo": "/images/logos/fgwm.png",
+      "alt": "GI Fachgruppe Wissensmanagement",
+      "text": "FGWM workshops of the GI special interest group on knowledge management"
+    },
+    {
+      "logo": "/images/logos/ki-2026.png",
+      "alt": "KI 2026",
+      "text": "German Conference on AI: KI 2025 Potsdam, KI 2026 Bremen"
+    },
+    {
+      "logo": "/images/logos/neo4j.svg",
+      "alt": "Neo4j",
+      "text": "NODES 25, the Neo4j developer conference"
+    }
+  ]
+}

@@ -13,6 +13,18 @@ hero:
   caption: "Three genetic lineages among 102 strains sampled along 200 km of Californian coastline: ancestry (a), PCA (b), sites (c) and identity-by-state clustering (d) (Dhami et al., Molecular Ecology 2018, Fig. 1)."
   fit: contain
 summary: "Does a microbe's genetic variation follow geography (dispersal limitation) or traits (environmental sorting)? For the nectar yeast Metschnikowia reukaufii, sampled from hummingbird-pollinated Mimulus aurantiacus flowers along 200 km of coast, the answer was neither cleanly: genotypes showed no relationship with distance, but fell into three lineages that tracked metabolic ability and competitiveness — and the full diversity of the whole coastline was present within 200 m."
+stats:
+  - { value: "102", label: "genomes sequenced" }
+  - { value: "200 km", label: "of Californian coastline sampled" }
+  - { value: "3", label: "genetic lineages" }
+  - { value: "200 m", label: "enough to find the full diversity" }
+findings:
+  - title: "Geography does not explain the genotypes"
+    text: "Genetic variation within Metschnikowia reukaufii shows no detectable relationship with geographic distance."
+  - title: "Three lineages that differ in what they can do"
+    text: "The lineages correlate with metabolic ability and with competitiveness against other species."
+  - title: "All of it within 200 metres"
+    text: "The full spectrum of genotypic and phenotypic diversity seen along the coast is present at a scale of 200 m, and the more competitive strains are not the more abundant ones."
 role: "Wrote the bioinformatics code for the genomic analysis (variant calling, population-structure and clustering pipeline)."
 collaborators: ["Manpreet K. Dhami and Tadashi Fukami (Stanford University)", "Thomas Hartwig", "Andrew D. Letten"]
 links:

@@ -13,6 +13,15 @@ hero:
   caption: "The generalised random-forest view of network inference: predict each gene's expression from all others, read feature importances as regulatory weights (Banf & Hartwig, Computation 2021, Fig. 3)."
   fit: contain
 summary: "Why does a method built on coin flips keep winning network-inference challenges? This long-form survey with Thomas Hartwig makes the case for randomness as a design principle in computational biology: a primer on what randomness even is mathematically, then the tools — MCMC sampling for network structure, random-forest regression, random walks for module detection, randomised matrix factorisation and random projection — and where each has earned its place in gene regulation."
+findings:
+  - title: "Randomness is a design principle, not noise"
+    text: "One of the top performers in the DREAM network-inference challenge, GENIE3, is a random-forest regression model. Randomised methods scale where deterministic ones do not, and they cope with scarce ground truth."
+  - title: "A primer first"
+    text: "The survey starts from what randomness means mathematically, from von Mises and Kolmogorov to Martin-Löf, and from there to Monte Carlo and Las Vegas algorithms."
+  - title: "Four families of methods"
+    text: "MCMC sampling for network-structure selection, random-forest regression, random walks for module detection, and randomised matrix factorisation with random projection."
+  - title: "Written for two audiences"
+    text: "It is meant as a starting point for computational and biological scientists to discuss the concepts, benefits and caveats of the randomised toolbox."
 role: "Lead author; wrote the mathematical primer and the methods sections, and drew the figures."
 collaborators: ["Thomas Hartwig (Max Planck Institute for Plant Breeding Research)"]
 links:

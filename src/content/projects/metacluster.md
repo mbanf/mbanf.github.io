@@ -13,6 +13,13 @@ hero:
   caption: "Context-specific co-expression of predicted gene clusters across conditions. METACLUSTER turns these patterns into calibrated per-cluster, per-context probabilities."
   fit: contain
 summary: "Plants synthesise tens of thousands of specialised metabolites, and the enzymes for some of them sit next to each other on the chromosome. The Plant Metabolic Network pipeline predicted almost 12,000 such clusters — far more than anyone could test. METACLUSTER asks, for each cluster, in which tissues and under which conditions its enzymes are co-expressed, and returns a probability rather than a yes/no."
+findings:
+  - title: "Context is the signal"
+    text: "Characterised biosynthetic clusters respond together only in some tissues and conditions. Co-expression across a whole compendium hides this; co-expression in the right context reveals it."
+  - title: "A probability per cluster and context"
+    text: "For every predicted cluster and every annotated context, METACLUSTER tests for context-specific differential co-expression and combines the evidence, including signature and tailoring enzymes, into one score."
+  - title: "A shortlist for the bench"
+    text: "The output ranks which of the roughly 12,000 predicted plant gene clusters are plausibly functional pathways and when they are active. Released as an R package in Bioinformatics."
 role: "Lead author and developer of the R package; designed the probabilistic framework with Kangmei Zhao and Sue Rhee."
 collaborators: ["Kangmei Zhao", "Seung Y. Rhee (Carnegie Institution for Science)"]
 links:

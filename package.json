@@ -10,6 +10,13 @@
     "check": "astro check"
   },
   "dependencies": {
-    "astro": "^7.4.2"
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "astro": "^7.4.2",
+    "katex": "^0.16.47",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
   }
 }

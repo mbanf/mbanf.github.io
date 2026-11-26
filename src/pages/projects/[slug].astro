@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import FormanDemo from '../../components/demos/FormanDemo.astro';
+import FactoryDemo from '../../components/demos/FactoryDemo.astro';
 import eras from '../../data/eras.json';
 import topics from '../../data/topics.json';
 import publications from '../../data/publications.json';
@@ -15,73 +16,170 @@ const { project } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (u: string) => (u.startsWith('/') ? `${base}${u}` : u);
+const external = (u: string) => /^https?:/.test(u);
 const era = eras.find((e) => e.id === d.era);
 const topicObjs = d.topics.map((id) => topics.find((t) => t.id === id)).filter(Boolean);
-const years = d.end ? `${d.start}–${d.end}` : `since ${d.start}`;
+const years = d.end ? (d.start === d.end ? `${d.start}` : `${d.start} – ${d.end}`) : `Since ${d.start}`;
+const statusTag: Record<string, [string, string]> = {
+  ongoing: ['Ongoing', 'green'],
+  'in-preparation': ['Manuscript in preparation', 'amber'],
+  preprint: ['Preprint', 'blue'],
+};
 const pubs = publications.filter((p) => p.project === project.id).sort((a, b) => b.year - a.year);
+
+// Pager and related work follow the timeline order used on the home page.
 const all = await getCollection('projects');
+const eraRank = Object.fromEntries([...eras].sort((a, b) => (b.end ?? 9999) - (a.end ?? 9999) || b.start - a.start).map((e, i) => [e.id, i]));
+const ordered = [...all].sort(
+  (a, b) => eraRank[a.data.era] - eraRank[b.data.era] || (b.data.end ?? 9999) - (a.data.end ?? 9999) || b.data.start - a.data.start || a.data.order - b.data.order,
+);
+const idx = ordered.findIndex((p) => p.id === project.id);
+const prev = idx > 0 ? ordered[idx - 1] : null;
+const next = idx < ordered.length - 1 ? ordered[idx + 1] : null;
 const related = all
-  .filter((p) => p.id !== project.id && p.data.topics.some((t) => d.topics.includes(t)))
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 3);
+  .filter((p) => p.id !== project.id)
+  .map((p) => ({ p, score: p.data.topics.filter((t) => d.topics.includes(t)).length * 2 + (p.data.era === d.era ? 1 : 0) }))
+  .filter((x) => x.score >= 2)
+  .sort((a, b) => b.score - a.score || a.p.data.order - b.p.data.order)
+  .slice(0, 3)
+  .map((x) => x.p);
+const two = (n: number) => String(n).padStart(2, '0');
 ---
-<Base title={d.title} description={d.summary} image={d.hero.src}>
-  <article class="wrap">
-    <header class="project-hero">
-      <div class="eyebrow">
-        <span>{years}</span>
-        {era && <a href={`${base}/#era-${era.id}`}>{era.place}</a>}
-        {d.status === 'ongoing' && <span style="color:var(--accent)">ongoing</span>}
-      </div>
+<Base title={d.title} description={d.summary} image={d.thumb ?? d.hero.src} section="work">
+  <article class="wrap detail fade">
+    <div class="crumbs">
+      <a class="eyebrow" href={`${base}/#era-${d.era}`}>← {era?.title ?? 'Work'}</a>
+      <span class="eyebrow">{years}</span>
+      {statusTag[d.status] && <span class:list={['tag', statusTag[d.status][1]]}>{statusTag[d.status][0]}</span>}
+    </div>
+    <header class="detail-head">
       <h1>{d.title}</h1>
-      {d.subtitle && <p class="subtitle">{d.subtitle}</p>}
-      <div class="chips" style="margin-bottom:28px">
-        {topicObjs.map((t) => <a class="chip" href={`${base}/#topic-${t!.id}`} style={`--chip:${t!.color}`}><span class="dot"></span>{t!.title}</a>)}
-      </div>
-      <figure class="figure">
-        <div class="frame"><img src={`${base}${d.hero.src}`} alt={d.hero.alt} /></div>
-        {d.hero.caption && <figcaption>{d.hero.caption}</figcaption>}
-      </figure>
+      {d.subtitle && <p class="sub">{d.subtitle}</p>}
     </header>
-
-    <div class="project-grid">
-      <div class="prose">
-        <p class="summary-box">{d.summary}</p>
-        <Content />
-        {d.demo === 'forman' && <FormanDemo />}
-        {d.figures.length > 0 && (
-          <div class="figures">
-            {d.figures.map((f) => (
-              <figure class="figure">
-                <div class="frame"><img src={`${base}${f.src}`} alt={f.alt} loading="lazy" /></div>
-                {f.caption && <figcaption>{f.caption}</figcaption>}
-              </figure>
-            ))}
-          </div>
-        )}
-        <div class="ask-box" id="ask">
-          <strong>Ask about this project</strong> — coming soon. This page ships a machine-readable context pack
-          (<a href={`${base}/context/${project.id}.json`}>context/{project.id}.json</a>) so an assistant can answer questions about it.
-        </div>
-      </div>
-
-      <aside class="aside">
-        {d.role && <div><h4>My role</h4><p class="muted" style="margin:0">{d.role}</p></div>}
-        {d.collaborators.length > 0 && <div><h4>With</h4><ul>{d.collaborators.map((c) => <li>{c}</li>)}</ul></div>}
-        {d.links.filter((l) => l.url).length > 0 && (
-          <div><h4>Links</h4><ul>{d.links.filter((l) => l.url).map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.label}</a></li>)}</ul></div>
-        )}
-        {pubs.length > 0 && (
-          <div><h4>Publications</h4><ul>{pubs.map((p) => <li>{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title}</a> : p.title} <span class="faint">({p.year})</span></li>)}</ul></div>
-        )}
-      </aside>
+    <div class="chips" style="margin-top:26px">
+      {topicObjs.map((t) => <a class="chip" href={`${base}/#topic-${t!.id}`} style={`--chip:${t!.color}`}><span class="dot"></span>{t!.title}</a>)}
     </div>
 
-    {related.length > 0 && (
-      <section class="related">
-        <h2>Related work</h2>
-        <div class="cards">{related.map((p) => <ProjectCard project={p} />)}</div>
+    <figure class="figure is-hero" style="margin-top:36px">
+      <a class="frame" href={`${base}${d.hero.src}`} target="_blank" rel="noopener" aria-label="Open the figure at full size">
+        <img src={`${base}${d.hero.src}`} alt={d.hero.alt} />
+      </a>
+      {d.hero.caption && <figcaption>{d.hero.caption}</figcaption>}
+    </figure>
+
+    {d.stats.length > 0 && (
+      <section class="tight">
+        <div class="stats compact">
+          {d.stats.map((s) => <div class="stat"><div class="big">{s.value}</div><span class="eyebrow">{s.label}</span></div>)}
+        </div>
       </section>
     )}
+
+    <section class="tight">
+      <span class="eyebrow">In short</span>
+      <p class="summary" style="margin-top:14px">{d.summary}</p>
+    </section>
+
+    {d.findings.length > 0 && (
+      <section class="tight">
+        <span class="eyebrow">Key findings</span>
+        <div class="rows" style="margin-top:18px">
+          {d.findings.map((f, i) => (
+            <div class="row">
+              <span class="num">{two(i + 1)}</span>
+              <div class="body"><h3>{f.title}</h3><p class="grey">{f.text}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {d.demo && (
+      <section class="tight" id="demo">
+        <span class="eyebrow">Try it</span>
+        <div style="margin-top:18px">
+          {d.demo === 'forman' && <FormanDemo />}
+          {d.demo === 'factory' && <FactoryDemo />}
+        </div>
+      </section>
+    )}
+
+    {d.explore && (
+      <section class="tight">
+        <div class="band explore">
+          <div>
+            <span class="eyebrow">Interactive</span>
+            <h3 style="margin-top:10px">{d.explore.label}</h3>
+            {d.explore.note && <p style="margin-top:10px;max-width:64ch">{d.explore.note}</p>}
+          </div>
+          <a class="btn" href={href(d.explore.url)} target="_blank" rel="noopener">{d.explore.label}</a>
+        </div>
+      </section>
+    )}
+
+    <section class="tight">
+      <div class="project-grid">
+        <div class="prose">
+          <Content />
+        </div>
+        <aside class="aside">
+          {d.role && <div><span class="eyebrow">My part</span><p>{d.role}</p></div>}
+          {d.collaborators.length > 0 && <div><span class="eyebrow">With</span><ul>{d.collaborators.map((c) => <li>{c}</li>)}</ul></div>}
+          {d.links.length > 0 && (
+            <div>
+              <span class="eyebrow">Links</span>
+              <ul>
+                {d.links.map((l) => (
+                  <li>{l.url ? <a href={href(l.url)} target={external(l.url) ? '_blank' : undefined} rel={external(l.url) ? 'noopener' : undefined}>{l.label}</a> : l.label}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {d.funding.length > 0 && <div><span class="eyebrow">Funding</span><ul>{d.funding.map((f) => <li>{f}</li>)}</ul></div>}
+          {pubs.length > 0 && (
+            <div>
+              <span class="eyebrow">Publications</span>
+              <ul>
+                {pubs.map((p) => (
+                  <li>
+                    {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title}</a> : p.title}
+                    <span class="yr"> · {p.type}, {p.year}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </aside>
+      </div>
+    </section>
+
+    {d.figures.length > 0 && (
+      <section class="tight">
+        <span class="eyebrow">Figures</span>
+        <div class="figures" style="margin-top:18px">
+          {d.figures.map((f, i) => (
+            <figure class:list={['figure', { wide: d.figures.length === 1 || (d.figures.length % 2 === 1 && i === 0) }]}>
+              <a class="frame" href={`${base}${f.src}`} target="_blank" rel="noopener" aria-label="Open the figure at full size">
+                <img src={`${base}${f.src}`} alt={f.alt} loading="lazy" />
+              </a>
+              {f.caption && <figcaption><b>{two(i + 1)}</b>{f.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {related.length > 0 && (
+      <section class="tight">
+        <span class="eyebrow">Related work</span>
+        <div class="cards" style="margin-top:18px">{related.map((p) => <ProjectCard project={p} />)}</div>
+      </section>
+    )}
+
+    <nav class="pager" aria-label="More projects">
+      {prev && <a href={`${base}/projects/${prev.id}/`}><span class="eyebrow">← Previous</span><span class="t">{prev.data.title}</span></a>}
+      {next && <a class="next" href={`${base}/projects/${next.id}/`}><span class="eyebrow">Next →</span><span class="t">{next.data.title}</span></a>}
+    </nav>
   </article>
 </Base>
