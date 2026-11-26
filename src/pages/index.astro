@@ -39,9 +39,11 @@ const heroStats = [
   <div class="wrap">
     <section class="hero fade">
       <div>
-        <span class="eyebrow">AI · graphs · life sciences</span>
-        <h1>{profile.nameFull}</h1>
-        <p class="role">{profile.headline.map((h) => <span>{h}</span>)}</p>
+        <div class="who">
+          <span class="name">{profile.nameFull}</span>
+          <span class="eyebrow">AI · graphs · life sciences</span>
+        </div>
+        <h1><span>{profile.headline[0]}</span> <em>{profile.headline[1]}</em></h1>
         <p class="lead">{profile.bio}</p>
         <div class="cta">
           <a class="btn" href="#work">See the work</a>
