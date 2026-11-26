@@ -193,7 +193,8 @@ a.chip:hover, button.chip:hover { border-color: var(--tert); color: var(--ink); 
 @media (max-width: 900px) { .grants { grid-template-columns: 1fr; } }
 .grant { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .grant .top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
-.grant .top img { height: 58px; width: auto; flex: none; }
+.grant .top img { height: 58px; width: auto; max-width: 42%; object-fit: contain; flex: none; mix-blend-mode: multiply; }
+.grants:not(.three) .grant .top img { height: 72px; }
 .grant h4 { font-size: 21px; }
 .grant p { font-size: 14.5px; }
 .grant .foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 14px; font: 400 11.5px var(--mono); color: var(--tert); }

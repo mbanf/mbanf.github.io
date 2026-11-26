@@ -13,7 +13,8 @@
       "projects": [
         "tripartite-graphrag",
         "forman-ricci-lifting"
-      ]
+      ],
+      "logoAlt": "BSFZ seal: certified research and development"
     },
     {
       "id": "bsfz-2026-competency-graph",
@@ -27,7 +28,8 @@
       "logo": "/images/logos/bsfz-2026.png",
       "projects": [
         "hyperbolic-skills"
-      ]
+      ],
+      "logoAlt": "BSFZ seal: certified research and development"
     },
     {
       "id": "bsfz-2026-noneuclidean",
@@ -42,7 +44,8 @@
       "projects": [
         "hyperbolic-skills",
         "graph-memory-agents"
-      ]
+      ],
+      "logoAlt": "BSFZ seal: certified research and development"
     },
     {
       "id": "humboldt-lynen",
@@ -53,11 +56,12 @@
       "title": "Systematic discovery of transcription factors that regulate the Arabidopsis metabolic network",
       "text": "A postdoctoral fellowship for a semi-supervised framework that integrates complementary datasets to infer the transcriptional regulators of plant metabolic pathways, with experimental testing of the predictions feeding back into the model.",
       "role": "Fellow and author of the research plan",
-      "logo": "",
+      "logo": "/images/logos/humboldt.png",
       "projects": [
         "grace",
         "merit"
-      ]
+      ],
+      "logoAlt": "Alexander von Humboldt Foundation"
     },
     {
       "id": "nsf-tools-pgr",
@@ -68,11 +72,12 @@
       "title": "Computational infrastructure for high-throughput, high-quality annotation of compartmentalized metabolic networks in plant genomes",
       "text": "The grant behind the next generation of the Plant Metabolic Network: better enzyme-function prediction, new algorithms for transporters and the subcellular location of reactions, and a pipeline researchers can run on their own genomes.",
       "role": "Contributed to the proposal",
-      "logo": "",
+      "logo": "/images/logos/nsf.png",
       "projects": [
         "pmn",
         "metacluster"
-      ]
+      ],
+      "logoAlt": "U.S. National Science Foundation"
     }
   ],
   "venues": [
