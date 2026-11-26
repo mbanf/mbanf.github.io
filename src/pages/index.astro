@@ -39,11 +39,9 @@ const heroStats = [
   <div class="wrap">
     <section class="hero fade">
       <div>
-        <div class="who">
-          <span class="name">{profile.nameFull}</span>
-          <span class="eyebrow">AI · graphs · life sciences</span>
-        </div>
-        <h1><span>{profile.headline[0]}</span> <em>{profile.headline[1]}</em> <em>{profile.headline[2]}</em></h1>
+        <span class="eyebrow">AI · graphs · life sciences</span>
+        <h1>{profile.nameFull}</h1>
+        <p class="role">{profile.headline.map((h) => <span>{h}</span>)}</p>
         <p class="lead">{profile.bio}</p>
         <div class="cta">
           <a class="btn" href="#work">See the work</a>
@@ -74,6 +72,7 @@ const heroStats = [
           <a class="logo" href={`#era-${a.era}`} data-era-link={a.era}>
             <div class="mark">
               {a.logo && !a.word && <img src={`${base}${a.logo}`} alt={a.name} loading="lazy" />}
+              {a.logo2 && <img class="second" src={`${base}${a.logo2}`} alt={a.logo2alt} loading="lazy" />}
               {a.logo && a.word && <><img src={`${base}${a.logo}`} alt="" loading="lazy" style="max-height:38px;margin-right:10px" /><span class="word">{a.word}</span></>}
               {!a.logo && <span class:list={['word', { long: (a.word ?? '').length > 12 }]}>{a.word}</span>}
             </div>
@@ -160,12 +159,6 @@ const heroStats = [
           </div>
         </div>
       ))}
-      <span class="eyebrow" style="display:block;margin-top:48px">Where the recent work was presented</span>
-      <div class="venues" style="margin-top:16px">
-        {funding.venues.map((v) => (
-          <div class="venue"><img src={`${base}${v.logo}`} alt={v.alt} /><span>{v.text}</span></div>
-        ))}
-      </div>
     </section>
   </div>
 
