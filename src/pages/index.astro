@@ -7,7 +7,6 @@ import topics from '../data/topics.json';
 import profile from '../data/profile.json';
 import publications from '../data/publications.json';
 import funding from '../data/funding.json';
-import affiliations from '../data/affiliations.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -40,7 +39,7 @@ const heroStats = [
       <div>
         <div class="who">
           <span class="name">{profile.nameFull}</span>
-          <span class="eyebrow">AI · graphs · life sciences</span>
+          <span class="eyebrow">AI · graphs · computational genomics</span>
         </div>
         <h1><span>{profile.headline[0]}</span> <em>{profile.headline[1]}</em></h1>
         <p class="lead">{profile.bio}</p>
@@ -66,23 +65,6 @@ const heroStats = [
       </div>
     </section>
 
-    <section class="tight">
-      <span class="eyebrow">Where the work was done</span>
-      <div class="logos" style="margin-top:18px">
-        {affiliations.map((a) => (
-          <a class="logo" href={`#era-${a.era}`} data-era-link={a.era}>
-            <div class="mark">
-              {a.logo && !a.word && <img src={`${base}${a.logo}`} alt={a.name} loading="lazy" />}
-              {a.logo2 && <img class="second" src={`${base}${a.logo2}`} alt={a.logo2alt} loading="lazy" />}
-              {a.logo && a.word && <><img src={`${base}${a.logo}`} alt="" loading="lazy" style="max-height:38px;margin-right:10px" /><span class="word">{a.word}</span></>}
-              {!a.logo && <span class:list={['word', { long: (a.word ?? '').length > 12 }]}>{a.word}</span>}
-            </div>
-            <div class="what">{a.what}</div>
-          </a>
-        ))}
-      </div>
-    </section>
-
     <section id="work">
       <span class="eyebrow">The work</span>
       <h2 style="margin-top:14px;max-width:20ch">Follow it through time, <em>or by what it is about.</em></h2>
@@ -103,9 +85,21 @@ const heroStats = [
             </div>
             <div>
               <div class="head">
-                <h3>{era.title}</h3>
-                <span class="place">{era.place}</span>
-                <p>{era.blurb}</p>
+                <div class="htext">
+                  <h3>{era.title}</h3>
+                  <span class="place">{era.place}</span>
+                  <p>{era.blurb}</p>
+                </div>
+                {era.logos && era.logos.length > 0 && (
+                  <div class="eralogos">
+                    {era.logos.map((l) => (
+                      <span class="eralogo">
+                        <img src={`${base}${l.src}`} alt={l.alt} loading="lazy" />
+                        {l.word && <span class="word">{l.word}</span>}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
               <div class="cards">{byEra(era.id).map((p) => <ProjectCard project={p} />)}</div>
             </div>

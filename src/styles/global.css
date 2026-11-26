@@ -156,7 +156,13 @@ a.chip:hover, button.chip:hover { border-color: var(--tert); color: var(--ink); 
 .era + .era { margin-top: 56px; border-top: 1px solid var(--line-2); }
 .era .when { position: sticky; top: 150px; align-self: start; display: flex; flex-direction: column; gap: 10px; }
 .era .when .yrs { font-family: var(--display); font-size: 30px; line-height: 1.05; color: var(--ink); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.era .head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.era .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 40px; align-items: start; margin-bottom: 28px; }
+.era .head .htext { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.eralogos { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 20px 28px; max-width: 390px; padding-top: 4px; }
+.eralogo { display: inline-flex; align-items: center; gap: 10px; }
+.eralogo img { height: 42px; width: auto; max-width: 168px; object-fit: contain; mix-blend-mode: multiply; }
+.eralogo .word { font-family: var(--display); font-size: 20px; color: var(--ink); letter-spacing: -0.02em; }
+@media (max-width: 860px) { .era .head { grid-template-columns: 1fr; } .eralogos { justify-content: flex-start; max-width: none; } }
 .era .head .place { font-family: var(--mono); font-size: 12.5px; color: var(--tert); }
 .era .head p { max-width: 68ch; }
 @media (max-width: 900px) { .era { grid-template-columns: 1fr; gap: 16px; padding-top: 40px; } .era + .era { margin-top: 40px; } .era .when { position: static; flex-direction: row; align-items: baseline; gap: 14px; } }
