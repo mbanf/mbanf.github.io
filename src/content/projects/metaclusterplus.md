@@ -36,6 +36,22 @@ links:
 
 Co-regulation through shared promoter binding is the most direct way for clustered enzymes to respond together. Given a regulatory network, i.e. transcription factors and their inferred targets, METACLUSTERplus asks, for each cluster and each context, which regulator families are over-represented among the cluster's genes that respond in that context, using hypergeometric tests over context-count matrices and combining them with the earlier co-expression and signature-enzyme evidence through Fisher's method.
 
+## The enrichment test
+
+Two hypergeometric tests carry the inference. The first asks whether a regulator $r$ has more targets among the responding genes of cluster $gc$ in context $(c,t)$ than chance would give:
+
+$$
+p_{gc}(c,t,r) = \frac{\dbinom{G_{gc}}{g_{gc,(c,t)}}\dbinom{G - G_{gc}}{g_{(c,t)} - g_{gc,(c,t)}}}{\dbinom{G}{g_{(c,t)}}}
+$$
+
+with $G$ genes in total, $G_{gc}$ in the cluster, $g_{(c,t)}$ responding in the context and $g_{gc,(c,t)}$ of those inside the cluster. Only regulators with at least two putative targets in the cluster are tested. The second test runs over the context-count matrix $C_{gc,r}$ and asks whether the pairing of cluster and regulator is concentrated in this particular context rather than spread over all $N_{(c,t)}$ contexts:
+
+$$
+p_{gc}(\text{context}) = \frac{\dbinom{N_{gc,(c,t),r}}{n_{gc,(c,t),r}}\dbinom{N_{(c,t)} - N_{gc,(c,t),r}}{n_{(c,t)} - n_{gc,(c,t),r}}}{\dbinom{N_{(c,t)}}{n_{(c,t)}}}
+$$
+
+These, together with the co-expression and signature-enzyme evidence $p_{gc}(\text{sig})$, are combined into one score for the involvement of regulator $r$ with cluster $gc$ in context $(c,t)$ by Fisher's method, $X^2 = -2\sum_i \ln p_i \sim \chi^2_{2k}$, as in METACLUSTER.
+
 ## Two views
 
 The package produces two chord-diagram views per cluster: transcription-factor families × conditions and tissues at the **cluster** level, and transcription-factor families × individual **cluster genes**, so that a reader can go from "this cluster responds to drought in leaves, probably through WRKY and NAC factors" to the specific enzyme genes those factors are predicted to bind.

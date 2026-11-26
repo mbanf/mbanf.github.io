@@ -39,4 +39,20 @@ A characterised biosynthetic gene cluster, for instance the terpene clusters in 
 
 METACLUSTER takes three inputs: a large gene-expression compendium with condition and tissue annotations, a set of cluster definitions (for example from [PlantClusterFinder](/projects/pmn/)), and, optionally, the identity of signature and tailoring enzymes. For every cluster and context it tests for context-specific differential co-expression, combines the evidence probabilistically, and reports a score per cluster × context that can be ranked and visualised. The result is a map of *which* predicted clusters are plausibly functional pathways and *when* they are active, a shortlist for the wet lab, with uncertainty attached.
 
+## How the score is computed
+
+Expression profiles are first reduced to a ternary differential-expression matrix $D$: for each gene and each experimental treatment, up, down or unchanged. Two genes of a cluster are considered co-differentially expressed when they respond in the same direction in significantly many shared treatments. "Significantly many" is not assumed but simulated: all entries of $D$ are shuffled independently per gene, which gives a null distribution of shared responses, and the threshold is its 95th percentile, an empirical $p \le 0.05$.
+
+For a cluster $gc$ in a context, a condition $c$ and a tissue $t$, four probabilities are computed from that matrix: co-differential expression among the cluster's genes, co-expression among them, the probability that the cluster is transcriptionally active in condition $c$, and the probability that it is active in tissue $t$ given $c$. They describe the same underlying data from different angles, so they are combined with Fisher's method in the form that allows for dependent statistics:
+
+$$
+X^2 = -2\sum_{i=1}^{k} \ln p_i \;\sim\; \chi^2_{2k}
+$$
+
+$$
+p_{gc \in (c,t)} = \Pr\Bigl(\chi^2_{2k} > -2\bigl[\ln p^{\text{cde}}_{gc,(c,t)} + \ln p^{\text{coex}}_{gc,(c,t)} + \ln p_{gc}(c) + \ln p_{gc}(t \mid c)\bigr]\Bigr)
+$$
+
+A cluster counts as transcriptionally active in that context when $p_{gc \in (c,t)} \le 0.05$. Where no tissue can be assigned to a condition, the term $p_{gc}(t \mid c)$ is dropped and the annotation is kept as condition-only.
+
 It shipped as an R package in *Bioinformatics* (2019). The follow-up, [METACLUSTERplus](/projects/metaclusterplus/), asks the next question: which transcription factors drive the context-specific response.

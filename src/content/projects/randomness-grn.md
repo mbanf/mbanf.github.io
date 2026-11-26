@@ -55,6 +55,34 @@ Gene regulation is orchestrated by thousands of molecules, i.e. transcription fa
 5. **Randomised matrix factorisations**: randomised SVD, random projection and randomised PCA for compressing large omics matrices before deterministic decomposition.
 6. **A note on deep learning** for computational biology, and where randomness enters there too.
 
+## Four places randomness enters
+
+**Structure search.** A Bayesian network over genes is a discrete structure, and the space of structures is far too large to enumerate, so it is sampled. Metropolis–Hastings proposes a move from the current structure $m$ to a neighbouring one $m'$, for example creating, deleting or inverting an edge, and accepts it with probability
+
+$$
+\alpha = \min\left(1,\ \frac{p(d \mid m')\, p(m')\, K(m \mid m')}{p(d \mid m)\, p(m)\, K(m' \mid m)}\right)
+$$
+
+where $K$ is the proposal distribution and $p(m)$ a prior that can encode what is already known about an interaction.
+
+**Regression.** Tree ensembles in the GENIE3 family predict each target gene's expression from the expression of candidate regulators. A node splits on the regulator that maximises the information gain in Gini impurity,
+
+$$
+IG(r_i, n) = DGI(r_i, n) - w_L\, IG(r_i, n_L) - w_R\, IG(r_i, n_R)
+$$
+
+with $n_L, n_R$ the child nodes and $w_L, w_R$ the fractions of samples reaching them. The randomisation is twofold: each tree sees a bootstrap of the samples, and each node sees only a random subset $k_r$ of the regulators.
+
+**Diffusion.** For module detection a network with adjacency matrix $A$ becomes a Markov chain with transition matrix $M = AD^{-1}$, $D$ the diagonal degree matrix, so a walker at node $x$ moves to a neighbour uniformly:
+
+$$
+p(v_{t+1} = y \mid v_t = x) = \begin{cases} \dfrac{1}{d(x)}, & (x,y) \in E \\[4pt] 0, & \text{otherwise} \end{cases}
+$$
+
+Where the walk stays trapped for many steps is a module.
+
+**Dimension.** Randomised SVD and random projection compress a large omics matrix before anything deterministic is computed. The justification is the Johnson–Lindenstrauss lemma: a random projection into a much lower-dimensional space preserves pairwise distances up to a small distortion with high probability, so the structure that matters survives the compression.
+
 ## Who it is for
 
 It is written for both computational and biological scientists as a starting point for a conversation about the concepts, benefits and caveats of the randomised toolbox, the kind of paper I wish had existed when I started with [GRACE](/projects/grace/).

@@ -50,6 +50,20 @@ To look for candidates without a prior hypothesis, we inferred a regulatory netw
 - **Promoter binding**: an ensemble of position-weight-matrix scans of each target's promoter (−1000 to +200 bp around the TSS), run across many hyperparameter settings and combined into a 0–1 score; links without binding support are dropped.
 - **Regression support**: for TFs without known motifs, random-forest regression on a curated compendium of 66 root-stress differential-expression profiles, turned into a per-link probability by its empirical distribution.
 
+Which genes count as responding is decided by a three-way analysis of variance over phosphate, iron and time,
+
+$$
+Y = \mu + \alpha_{\mathrm{P}} + \beta_{\mathrm{Fe}} + \gamma_{T} + (\alpha\beta)_{\mathrm{P}\times\mathrm{Fe}} + (\alpha\gamma)_{\mathrm{P}\times T} + (\beta\gamma)_{\mathrm{Fe}\times T} + (\alpha\beta\gamma)_{\mathrm{P}\times\mathrm{Fe}\times T} + \varepsilon
+$$
+
+where $Y$ is a gene's normalised expression and $\varepsilon$ the unexplained variance. Genes whose coefficients are significant at $p < 0.05$, other than those driven by time alone, are retained: 242 of 26,320. Promoter binding is scored by running the position-weight-matrix scan under $M$ different hyperparameter settings and averaging the outcome,
+
+$$
+s_{\mathrm{bind}}(r, g) = \frac{1}{M}\sum_{m=1}^{M} \mathbb{1}\bigl[\text{motif of } r \text{ found in promoter of } g \text{ under setting } m\bigr] \; > \; 0.5
+$$
+
+so a link needs more than half of the settings to support it. Random-forest support is turned into a comparable number by the empirical cumulative distribution over all predicted links, $\hat{F}(w) = \frac{1}{L}\sum_{i=1}^{L}\mathbb{1}[w_i \le w]$, which maps a regression weight to a probability in $[0,1]$; again the cut-off is $0.5$.
+
 The final network has 584 links between 12 TFs and 230 targets. It falls into three modules organised around a handful of hubs; the −P / +Fe module, i.e. the response specific to phosphate limitation, has the root-specific kinase ARSK1 (*ARABIDOPSIS ROOT SPECIFIC KINASE 1*) at its centre.
 
 ## From hub to mechanism
