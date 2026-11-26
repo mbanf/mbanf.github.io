@@ -1,5 +1,5 @@
 ---
-title: "Integrated System Solution — on-premises analytics for the shop floor"
+title: "Integrated System Solution: on-premises analytics for the shop floor"
 subtitle: "A modular stack that connects a machine, stores its data, analyses it and shows the result, built for small and medium manufacturers"
 start: 2019
 end: 2022

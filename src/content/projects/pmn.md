@@ -1,5 +1,5 @@
 ---
-title: "Plant Metabolic Network — enzymes, pathways and gene clusters for 22 genomes"
+title: "Plant Metabolic Network: enzymes, pathways and gene clusters for 22 genomes"
 subtitle: "A computational pipeline that predicts a plant's metabolic enzymes and pathways from its genome, and finds the gene clusters among them"
 start: 2015
 end: 2017
@@ -10,10 +10,10 @@ order: 34
 hero:
   src: /images/projects/pmn-hero.png
   alt: "The pipeline from protein sequences through E2P2, Pathway Tools and SAVI to validated pathways and PlantClusterFinder, next to F1 scores of enzyme prediction compared with KEGG, PlantSEED, Gramene and SGN."
-  caption: "The PMN pipeline — E2P2 enzyme prediction, Pathway Tools, SAVI pathway validation, PlantClusterFinder — and its enzyme-annotation F1 against other resources in five species (Schläpfer et al., Plant Physiology 2017, Fig. 1)."
+  caption: "The PMN pipeline, i.e. E2P2 enzyme prediction, Pathway Tools, SAVI pathway validation and PlantClusterFinder, and its enzyme-annotation F1 against other resources in five species (Schläpfer et al., Plant Physiology 2017, Fig. 1)."
   fit: contain
 thumb: /images/projects/pmn-clusters.png
-summary: "To engineer or even understand plant metabolism you first need to know which enzymes and pathways a genome encodes. This pipeline produced metabolic pathway databases for 22 plant species and, with PlantClusterFinder, identified 11,969 metabolic gene clusters in 18 of them — the first genome-wide census of its kind, and the resource that METACLUSTER was built to interrogate."
+summary: "To engineer or even understand plant metabolism you first need to know which enzymes and pathways a genome encodes. This pipeline produced metabolic pathway databases for 22 plant species and, with PlantClusterFinder, identified 11,969 metabolic gene clusters in 18 of them, the first genome-wide census of its kind, and the resource that METACLUSTER was built to interrogate."
 stats:
   - { value: "22", label: "plant species with pathway databases" }
   - { value: "11,969", label: "metabolic gene clusters in 18 species" }
@@ -50,8 +50,8 @@ From a set of protein sequences, E2P2 predicts enzymes; Pathway Tools assembles 
 
 ## What it found
 
-11,969 metabolic gene clusters across 18 species — far more than expected. More than 1,700 of them contain both a signature enzyme that could build a specialised-metabolite scaffold and tailoring enzymes that could modify it. In four species with enough expression data, 43 clusters were highly co-expressed and contained signature and tailoring enzymes, eight of which were already known functional pathways. Patterns of genome organisation implicate local gene duplication, and to a lesser extent single-gene transposition, in how plant clusters evolve.
+11,969 metabolic gene clusters across 18 species, far more than expected. More than 1,700 of them contain both a signature enzyme that could build a specialised-metabolite scaffold and tailoring enzymes that could modify it. In four species with enough expression data, 43 clusters were highly co-expressed and contained signature and tailoring enzymes, eight of which were already known functional pathways. Patterns of genome organisation implicate local gene duplication, and to a lesser extent single-gene transposition, in how plant clusters evolve.
 
 ## Why it matters
 
-The cluster census is an entry point into undiscovered biosynthetic pathways, and the obvious next question — which of these ~12,000 clusters are real, and when are they active — is what [METACLUSTER](/projects/metacluster/) was built to answer.
+The cluster census is an entry point into undiscovered biosynthetic pathways, and the obvious next question, i.e. which of these ~12,000 clusters are real and when they are active, is what [METACLUSTER](/projects/metacluster/) was built to answer.

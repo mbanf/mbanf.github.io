@@ -275,7 +275,7 @@
   },
   {
     "year": 2022,
-    "title": "Supervising the supervisor – model monitoring in production using deep feature embeddings with applications to workpiece inspection",
+    "title": "Supervising the supervisor: model monitoring in production using deep feature embeddings with applications to workpiece inspection",
     "authors": "M. Banf, G. Steinhagen",
     "venue": "Proc. 8th World Congress on Electrical Engineering and Computer Systems and Science (EECSS'22), Prague, Paper MVML 104",
     "type": "conference",
@@ -287,7 +287,7 @@
   },
   {
     "year": 2022,
-    "title": "METACLUSTERplus — an R package for probabilistic inference and visualization of context-specific transcriptional regulation of biosynthetic gene clusters",
+    "title": "METACLUSTERplus: an R package for probabilistic inference and visualization of context-specific transcriptional regulation of biosynthetic gene clusters",
     "authors": "M. Banf",
     "venue": "bioRxiv 2022.04.11.487835",
     "type": "preprint",
@@ -374,7 +374,7 @@
   },
   {
     "year": 2019,
-    "title": "METACLUSTER — an R package for context-specific expression analysis of metabolic gene clusters",
+    "title": "METACLUSTER: an R package for context-specific expression analysis of metabolic gene clusters",
     "authors": "M. Banf, K. Zhao, S. Y. Rhee",
     "venue": "Bioinformatics 35(17), 3178–3180",
     "type": "journal",
@@ -399,7 +399,7 @@
   },
   {
     "year": 2019,
-    "title": "Learning Theory and Support Vector Machines — a primer",
+    "title": "Learning Theory and Support Vector Machines: a primer",
     "authors": "M. Banf",
     "venue": "arXiv:1902.04622",
     "type": "preprint",
@@ -494,7 +494,7 @@
   },
   {
     "year": 2016,
-    "title": "PictureSensation — a mobile application to help the blind explore the visual world through touch and sound",
+    "title": "PictureSensation: a mobile application to help the blind explore the visual world through touch and sound",
     "authors": "M. Banf, R. Mikalay, B. Watzke, V. Blanz",
     "venue": "Journal of Rehabilitation and Assistive Technologies Engineering 3",
     "type": "journal",

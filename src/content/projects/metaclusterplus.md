@@ -1,5 +1,5 @@
 ---
-title: "METACLUSTERplus — who regulates the cluster?"
+title: "METACLUSTERplus: who regulates the cluster?"
 subtitle: "Probabilistic inference and visualisation of context-specific transcriptional regulation of biosynthetic gene clusters"
 start: 2021
 end: 2022
@@ -12,7 +12,7 @@ hero:
   alt: "Chord diagram linking transcription-factor families to experimental conditions and tissues for a metabolic gene cluster."
   caption: "Cluster-level view for the marneral cluster in Arabidopsis: transcription-factor families (bottom) linked to the conditions and tissues (top) in which they are predicted to regulate the cluster."
   fit: contain
-summary: "METACLUSTER said when a gene cluster is active. METACLUSTERplus adds who switches it on: it integrates gene regulatory network architectures — for example from DAP-seq — with the expression contexts and cluster definitions, and infers which transcription-factor families drive each cluster's context-specific response. It also brings chord-diagram visualisations built for both exploration and publication."
+summary: "METACLUSTER said when a gene cluster is active. METACLUSTERplus adds who switches it on: it integrates gene regulatory network architectures, for example from DAP-seq, with the expression contexts and cluster definitions, and infers which transcription-factor families drive each cluster's context-specific response. It also brings chord-diagram visualisations built for both exploration and publication."
 stats:
   - { value: "6,057", label: "expression samples" }
   - { value: "435", label: "treatments in 27 conditions and 9 tissues" }
@@ -34,11 +34,11 @@ links:
 
 ## From expression to regulation
 
-Co-regulation through shared promoter binding is the most direct way for clustered enzymes to respond together. Given a regulatory network — transcription factors and their inferred targets — METACLUSTERplus asks, for each cluster and each context, which regulator families are over-represented among the cluster's genes that respond in that context, using hypergeometric tests over context-count matrices and combining them with the earlier co-expression and signature-enzyme evidence through Fisher's method.
+Co-regulation through shared promoter binding is the most direct way for clustered enzymes to respond together. Given a regulatory network, i.e. transcription factors and their inferred targets, METACLUSTERplus asks, for each cluster and each context, which regulator families are over-represented among the cluster's genes that respond in that context, using hypergeometric tests over context-count matrices and combining them with the earlier co-expression and signature-enzyme evidence through Fisher's method.
 
 ## Two views
 
-The package produces two chord-diagram views per cluster: transcription-factor families × conditions and tissues at the **cluster** level, and transcription-factor families × individual **cluster genes** — so that a reader can go from "this cluster responds to drought in leaves, probably through WRKY and NAC factors" to the specific enzyme genes those factors are predicted to bind.
+The package produces two chord-diagram views per cluster: transcription-factor families × conditions and tissues at the **cluster** level, and transcription-factor families × individual **cluster genes**, so that a reader can go from "this cluster responds to drought in leaves, probably through WRKY and NAC factors" to the specific enzyme genes those factors are predicted to bind.
 
 ## Demonstration
 

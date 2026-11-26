@@ -1,5 +1,5 @@
 ---
-title: "AI software factory — agents between deterministic gates"
+title: "AI software factory: agents between deterministic gates"
 subtitle: "A pipeline in which coding agents do the work and tests, judges and people decide what ships"
 start: 2026
 end: null

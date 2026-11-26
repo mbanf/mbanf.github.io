@@ -1,5 +1,5 @@
 ---
-title: "iTAK — a census of plant regulatory proteins"
+title: "iTAK: a census of plant regulatory proteins"
 subtitle: "Genome-wide prediction and classification of plant transcription factors, transcriptional regulators and protein kinases"
 start: 2015
 end: 2016
@@ -12,7 +12,7 @@ hero:
   alt: "Venn diagram of transcription factors identified by iTAK, PlnTFDB and PlantTFDB: 1,602 shared by all three, with iTAK-specific, PlnTFDB-specific and PlantTFDB-specific sets."
   caption: "Transcription factors called by iTAK, PlnTFDB and PlantTFDB in a reference genome (Zheng et al., Molecular Plant 2016)."
   fit: contain
-summary: "Transcription factors, transcriptional regulators and protein kinases are the three classes of protein that run a plant's regulatory programmes, yet their family annotations were inconsistent across databases. iTAK is a program — and a web resource — that identifies and classifies all three from a sequenced genome with consistent, curated family rules. With more than a thousand citations it has become a standard first step in plant regulatory genomics."
+summary: "Transcription factors, transcriptional regulators and protein kinases are the three classes of protein that run a plant's regulatory programmes, yet their family annotations were inconsistent across databases. iTAK is a program, and a web resource, that identifies and classifies all three from a sequenced genome with consistent, curated family rules. With more than a thousand citations it has become a standard first step in plant regulatory genomics."
 stats:
   - { value: "3", label: "classes: TFs, transcriptional regulators, kinases" }
   - { value: "1,602", label: "TFs called by iTAK, PlnTFDB and PlantTFDB alike" }
@@ -34,11 +34,11 @@ links:
 
 ## The problem
 
-Over a hundred plant genomes had been sequenced by 2016, and regulatory proteins had been catalogued for several of them — but PlnTFDB and PlantTFDB disagreed on which families exist, which domains define them and which "forbidden" domains exclude a protein from a family. A transcriptional regulator in one database was a transcription factor in another, or absent altogether.
+Over a hundred plant genomes had been sequenced by 2016, and regulatory proteins had been catalogued for several of them, but PlnTFDB and PlantTFDB disagreed on which families exist, which domains define them and which "forbidden" domains exclude a protein from a family. A transcriptional regulator in one database was a transcription factor in another, or absent altogether.
 
 ## What iTAK does
 
-iTAK combines curated family classification rules for transcription factors, transcriptional regulators and protein kinases — domain signatures, required and forbidden domains — into one program with a command-line and a web version. Applied to a genome it returns the complete, consistently classified set of regulatory proteins. The Venn diagram above shows the degree of agreement with the two existing databases and where each is unique.
+iTAK combines curated family classification rules for transcription factors, transcriptional regulators and protein kinases, i.e. domain signatures, required and forbidden domains, into one program with a command-line and a web version. Applied to a genome it returns the complete, consistently classified set of regulatory proteins. The Venn diagram above shows the degree of agreement with the two existing databases and where each is unique.
 
 ## Why it mattered to my work
 

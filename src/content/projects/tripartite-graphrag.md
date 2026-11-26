@@ -1,5 +1,5 @@
 ---
-title: "Tripartite GraphRAG — prompts built from a concept-anchored graph"
+title: "Tripartite GraphRAG: prompts built from a concept-anchored graph"
 subtitle: "Objects, a plug-in ontology of concepts, and text chunks in one graph; choosing what goes into the prompt becomes node classification"
 start: 2025
 end: null

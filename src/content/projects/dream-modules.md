@@ -12,7 +12,7 @@ hero:
   alt: "Overview of the DREAM challenge: six anonymised networks, two sub-challenges with 42 and 33 teams, and scoring of predicted modules against 180 GWAS."
   caption: "The challenge: six anonymised molecular networks, single- and multi-network module prediction, scored by association of modules with 180 genome-wide association studies (Choobdar et al., Nature Methods 2019, Fig. 1)."
   fit: contain
-summary: "Dozens of methods promise to carve a large protein-interaction or co-expression network into biologically meaningful modules; nobody had compared them on an even footing. The DREAM Module Identification Challenge did — 75 methods, six network types, scored against 180 GWAS — and found that top algorithms recover complementary, trait-associated modules that mostly map to core disease pathways. I took part with a method based on recursive local graph sparsification and clustering."
+summary: "Dozens of methods promise to carve a large protein-interaction or co-expression network into biologically meaningful modules; nobody had compared them on an even footing. The DREAM Module Identification Challenge did, with 75 methods and six network types scored against 180 GWAS, and found that top algorithms recover complementary, trait-associated modules that mostly map to core disease pathways. I took part with a method based on recursive local graph sparsification and clustering."
 stats:
   - { value: "75", label: "module identification methods" }
   - { value: "6", label: "molecular networks" }
@@ -40,12 +40,12 @@ links:
 
 ## The challenge
 
-Six anonymised networks — two protein-interaction, one signalling, one co-expression, one cancer-dependency, one homology — with up to 2.2 million edges. Sub-challenge 1 asked for modules in each network separately; sub-challenge 2 for modules across all six. Predictions were scored by how many modules showed significant association with complex traits and diseases in a held-out collection of 180 GWAS, which makes the benchmark biological rather than topological.
+Six anonymised networks, i.e. two protein-interaction, one signalling, one co-expression, one cancer-dependency and one homology network, with up to 2.2 million edges. Sub-challenge 1 asked for modules in each network separately; sub-challenge 2 for modules across all six. Predictions were scored by how many modules showed significant association with complex traits and diseases in a held-out collection of 180 GWAS, which makes the benchmark biological rather than topological.
 
 ## What came out
 
-Of 75 methods, the top performers — kernel clustering, random-walk and modularity-based approaches among them — identified complementary sets of trait-associated modules; most of those modules correspond to core disease-relevant pathways and often contain therapeutic targets. The paper established interpretable benchmarks, tools and guidelines for module identification in human disease biology.
+Of 75 methods, the top performers, kernel clustering, random-walk and modularity-based approaches among them, identified complementary sets of trait-associated modules; most of those modules correspond to core disease-relevant pathways and often contain therapeutic targets. The paper established interpretable benchmarks, tools and guidelines for module identification in human disease biology.
 
 ## My entry
 
-Large biological networks are dense and noisy, and most clustering algorithms struggle with hubs and with the sheer number of weak edges. My submission sparsified the graph *locally* — keeping, for each node, only the edges that are strong relative to that node's neighbourhood — clustered the sparsified graph, and recursed into clusters that were still too large. The idea connects to the sparse-prior thinking in [GRACE](/projects/grace/) and, later, to the curvature-based backbone extraction in the [topological deep learning](/projects/forman-ricci-lifting/) work.
+Large biological networks are dense and noisy, and most clustering algorithms struggle with hubs and with the sheer number of weak edges. My submission sparsified the graph *locally*, i.e. it kept for each node only the edges that are strong relative to that node's neighbourhood, clustered the sparsified graph, and recursed into clusters that were still too large. The idea connects to the sparse-prior thinking in [GRACE](/projects/grace/) and, later, to the curvature-based backbone extraction in the [topological deep learning](/projects/forman-ricci-lifting/) work.

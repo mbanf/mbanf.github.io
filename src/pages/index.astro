@@ -154,7 +154,7 @@ const heroStats = [
                   <span>{g.body}</span>
                   <span>{g.years}</span>
                   <span>{g.role}</span>
-                  {g.projects.filter((s) => bySlug[s]).map((s) => <a href={`${base}/projects/${s}/`}>{bySlug[s].data.title.split(' — ')[0]}</a>)}
+                  {g.projects.filter((s) => bySlug[s]).map((s) => <a href={`${base}/projects/${s}/`}>{bySlug[s].data.title.split(': ')[0]}</a>)}
                 </div>
               </div>
             ))}

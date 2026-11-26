@@ -1,5 +1,5 @@
 ---
-title: "TRIDENT — a shared embedding of motifs, promoters and expression"
+title: "TRIDENT: a shared embedding of motifs, promoters and expression"
 subtitle: "Trimodal contrastive learning places transcription factors and genes on one hypersphere, and the geometry of that space carries regulatory meaning"
 start: 2026
 end: null

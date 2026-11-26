@@ -1,5 +1,5 @@
 ---
-title: "Knowledge vessels — keeping what experienced workers know"
+title: "Knowledge vessels: keeping what experienced workers know"
 subtitle: "Tacit knowledge in manufacturing as an agent memory problem, and the Model Context Protocol as the way agents reach the shop floor"
 start: 2025
 end: null

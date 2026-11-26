@@ -1,5 +1,5 @@
 ---
-title: "MERIT — context-specific regulatory networks for Arabidopsis"
+title: "MERIT: context-specific regulatory networks for Arabidopsis"
 subtitle: "Master Regulator Inference Tool: which transcription factor regulates which gene, and under which condition and in which tissue"
 start: 2018
 end: null

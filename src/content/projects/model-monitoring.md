@@ -1,5 +1,5 @@
 ---
-title: "Supervising the supervisor — monitoring a deployed classifier"
+title: "Supervising the supervisor: monitoring a deployed classifier"
 subtitle: "An unsupervised monitor that reads a classifier's own feature embeddings to notice when new defect types are slipping through as 'good'"
 start: 2021
 end: 2022

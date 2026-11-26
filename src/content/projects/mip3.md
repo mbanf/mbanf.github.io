@@ -1,5 +1,5 @@
 ---
-title: "miP3 — predicting microProteins"
+title: "miP3: predicting microProteins"
 subtitle: "Software for predicting microProteins and the transcription factors they interfere with, from a sequenced genome"
 start: 2014
 end: 2015
@@ -29,7 +29,7 @@ links:
 
 ## The idea
 
-A microProtein (miP) is, in effect, a transcription factor with its DNA-binding part cut off. It can still bind its partners and so sequesters them into non-functional complexes — a compact, evolvable way to add negative feedback to a regulatory circuit. The LITTLE ZIPPER proteins that antagonise HD-ZIPIII factors in *Arabidopsis* are the textbook case.
+A microProtein (miP) is, in effect, a transcription factor with its DNA-binding part cut off. It can still bind its partners and so sequesters them into non-functional complexes, a compact, evolvable way to add negative feedback to a regulatory circuit. The LITTLE ZIPPER proteins that antagonise HD-ZIPIII factors in *Arabidopsis* are the textbook case.
 
 ## The algorithm
 

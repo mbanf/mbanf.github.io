@@ -10,7 +10,7 @@ const sorted = [...publications].sort((a, b) => b.year - a.year);
 const years = [...new Set(sorted.map((p) => p.year))];
 const topicOf = (id: string) => topics.find((t) => t.id === id);
 const projects = await getCollection('projects');
-const projectTitle = Object.fromEntries(projects.map((p) => [p.id, p.data.title.split(' — ')[0]]));
+const projectTitle = Object.fromEntries(projects.map((p) => [p.id, p.data.title.split(': ')[0]]));
 const count = (id: string) => publications.filter((p) => p.topics.includes(id)).length;
 ---
 <Base title="Publications" description={`Publications by ${profile.name}`} section="publications">
