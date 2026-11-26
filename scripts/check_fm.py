@@ -9,7 +9,7 @@ import sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ERAS = {"siegen", "carnegie", "fabforce", "generegulation", "perelyn"}
+ERAS = {"siegen", "genomics", "fabforce", "perelyn"}
 TOPICS = {
     "gene-regulation", "binding-variation", "plant-metabolism", "genomic-fm", "geometric-dl",
     "knowledge-graphs", "ai-engineering", "manufacturing-ml", "vision-assistive",
@@ -27,7 +27,7 @@ def check(path):
         fm = yaml.safe_load(fm_text)
     except Exception as e:  # noqa: BLE001
         return [f"yaml: {e}"]
-    for k in ("title", "start", "era", "topics", "hero", "summary"):
+    for k in ("title", "start", "era", "topics", "summary"):
         if k not in fm:
             errs.append(f"missing {k}")
     if fm.get("era") not in ERAS:

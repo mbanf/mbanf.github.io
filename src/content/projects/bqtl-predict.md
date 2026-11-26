@@ -55,4 +55,4 @@ The honest number is the one on held-out chromosomes. In random cross-validation
 
 This page will grow as results land. Code and data are shared with collaborators; a public release follows the paper.
 
-Related: [PLANTED](/projects/planted/) uses a frozen Botanic-1-S foundation model together with histone marks to predict tissue-specific expression and editing targets in wheat and four other plant species.
+Related: [PLANTED](/projects/planted/) prioritises tissue-specific gene editing targets across several plant species.

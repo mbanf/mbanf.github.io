@@ -11,12 +11,12 @@ const years = d.end ? (d.start === d.end ? `${d.start}` : `${d.start}–${d.end}
 const statusLabel: Record<string, string> = { ongoing: 'Ongoing', 'in-preparation': 'In preparation', preprint: 'Preprint' };
 // Small card image from scripts/make_thumbs.py, when present.
 const small = `/images/thumbs/${project.id}.webp`;
-const img = existsSync(`public${small}`) ? small : (d.thumb ?? d.hero.src);
+const img = existsSync(`public${small}`) ? small : (d.thumb ?? d.hero?.src);
 const topicObjs = d.topics.map((id) => topics.find((t) => t.id === id)).filter(Boolean);
 ---
 <a class="pcard" href={`${base}/projects/${project.id}/`} data-topics={d.topics.join(' ')}>
-  <div class:list={['thumb', { cover: d.hero.fit === 'cover' && !d.thumb }]}>
-    <img src={`${base}${img}`} alt="" loading="lazy" decoding="async" />
+  <div class:list={['thumb', { cover: d.hero?.fit === 'cover' && !d.thumb, empty: !img }]}>
+    {img && <img src={`${base}${img}`} alt="" loading="lazy" decoding="async" />}
   </div>
   <div class="in">
     <div class="k"><span>{years}</span>{statusLabel[d.status] && <span class="st">{statusLabel[d.status]}</span>}</div>

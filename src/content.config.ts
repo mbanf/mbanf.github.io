@@ -21,7 +21,7 @@ const projects = defineCollection({
       caption: z.string().optional(),
       fit: z.enum(['cover', 'contain']).default('contain'),
       position: z.string().optional(),
-    }),
+    }).optional(),
     thumb: z.string().optional(), // card image, when the hero crops badly at 16:9
     summary: z.string(),
     // Headline numbers shown as a stat row under the hero (max 4).
